@@ -132,13 +132,14 @@ footer{background:var(--deep);padding:28px max(16px,3vw);font-size:14px;color:va
 <section id="takip" data-p class="pg" hidden></section>
 <section id="ipuclari" data-p class="pg" hidden></section>
 </main>
-<footer hidden><p><a href="https://github.com/fakkocaoglu/VICE-MAP-GTA6/issues/new?template=hata.yml">Yanlış bir bilgi mi gördün? Hata bildir.</a></p><p>Vice Map bağımsız bir oyuncu rehberidir, Rockstar Games ile bağı yoktur. Bilgiler Aralık 2026 rehberlerinden derlendi; kaynakların ayrıştığı yerler işaretli. Harita, oyuncu topluluğunun çizdiği YANIS v18 haritasıdır; konum verisi GTADB.org ve katkıcılarınındır (CC BY 4.0). Harita kırpıldı ve yeniden sıkıştırıldı, konumlar sadeleştirildi.</p></footer>
+<footer hidden><p><a href="https://github.com/fakkocaoglu/VICE-MAP-GTA6/issues/new?template=hata.yml">Yanlış bir bilgi mi gördün? Hata bildir.</a></p><p>Vice Map bağımsız bir oyuncu rehberidir, Rockstar Games ile bağı yoktur. Bilgiler Aralık 2026 rehberlerinden derlendi; kaynakların ayrıştığı yerler işaretli. Harita, oyuncu topluluğunun çizdiği YANIS v18 haritasıdır; konum verisi GTADB.org ve katkıcılarınındır; SCOOP konteynerleri <a href="https://github.com/fbritoferreira/gta6">Open GTA 6 Map</a> (fbritoferreira) verisinden Türkçeye uyarlandı (hepsi <a href="https://creativecommons.org/licenses/by/4.0/deed.tr">CC BY 4.0</a>). Harita kırpıldı ve yeniden sıkıştırıldı, konumlar sadeleştirildi.</p></footer>
 <div id="toast" role="status" hidden></div>
 <script>
 {
 // Kategoriler: [ad, renk, simge]
 const CATS={
  gorev:["Ana görev","#ff5d73","G"],yan:["Yan görev","#ffb03b","Y"],kasa:["Kasa ve şifre","#ffe27a","K"],
+ konteyner:["SCOOP konteyneri","#ffb800","C"],sandik:["SCOOP sandığı","#d9a066","S"],
  kart:["Koleksiyon kartı","#b9a5ff","♦"],arac:["Özel araç","#5fd0ff","A"],silah:["Özel silah","#ff8f5a","S"],
  garaj:["Garaj","#9fd4c0","P"],banka:["Banka soygunu","#8fe388","$"],magaza:["Silahçı ve alıcı","#f0f0e4","M"],
  sir:["Sır ve keşif","#ff9ad5","?"],benim:["Kendi iğnem","#ffffff","★"]};
@@ -402,7 +403,7 @@ const SETS=[["Vice City Flamingos",24],["Vice City Narcos",24],["Vice City Manat
 const CARS=[
 ["Truffade Thrax (Andrew Node)","Süper spor","Starfish Island güneyindeki evin garajı","En hızlı araba. Kilitli; tescili 70.000 $.",800,330,2,1],
 ["Honeycomb Emerus","Süper spor","Crosstown'daki sarı çadırlı kiralama otoparkı","Gelişmiş takip cihazı var. Çıkmazsa kaydı yeniden yükle.",-786,884,2],
-["Black Widow Emerus","Süper spor","Port Vice City'nin kuzeydoğusunda konteyner","Kilitli konteyner; tescili 29.900 $.",750,-380,2,1],
+["Black Widow Emerus","Süper spor","Port Vice City'nin kuzeydoğusunda konteyner","Kilitli konteyner, Cut-Off Tool gerekir; tescili 29.900 $.",1214,-426,2],
 ["Royal Ruby Emerus","Süper spor","Vespucci Island'ın ortasındaki garaj","Kilitsiz ve takipsiz, en iyi fırsat.",564,1301,1],
 ["Gold Rush Tempesta","Süper spor","Washington Beach otoparkı","Altın kaplama.",1860,1750,1,1],
 ["Dante'nin Vitello'su","Süper spor","Starfish Island'ın batısındaki malikâne","Korumalı; tescili 43.750 $.",620,480,2,1],
@@ -515,7 +516,7 @@ SHOPS.forEach((s,i)=>pin('m'+i,'magaza',s[0],s[1],s[2],s[3],{ap:s[4]}));
 SECRETS.forEach((s,i)=>pin('q'+i,'sir',s[0],'',s[2],s[3],{d:s[1],ap:s[4]}));
 const mine=()=>S.mine.map((m,i)=>({id:'u'+i,c:'benim',t:m[0],sub:'Senin iğnen',X:m[1],Y:m[2],mi:i}));
 const allP=()=>P.concat(mine(),tmp||[]),byId=id=>allP().find(p=>p.id===id);
-const G={gorev:'M12 2l3 7 7 .6-5.300 4.700 1.600 7.200L12 17.600 5.700 21.500l1.600-7.200L2 9.600 9 9z',yan:'M3 4h18v12H11l-5 5v-5H3z',kasa:'M3 3h18v18H3zm9 4a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4z',kart:'M6 2h12v20H6zm6 5l-3.500 5 3.500 5 3.500-5z',arac:'M5 6h14l3 7v6h-3v-2H5v2H2v-6zm1.500 2L5 12h14l-1.500-4z',silah:'M2 6h20v5h-9l-1 3H9l-1 6H3l2-9H2z',garaj:'M12 3l10 6v12h-4v-9H6v9H2V9zM8 14h8v2H8zm0 4h8v2H8z',banka:'M12 2l10 6v2H2V8zM4 12h3v6H4zm6 0h4v6h-4zm7 0h3v6h-3zM2 20h20v2H2z',magaza:'M4 3h16l2 7H2zm0 9h16v9h-6v-6h-4v6H4z',sir:'M12 4c6 0 10 8 10 8s-4 8-10 8S2 12 2 12s4-8 10-8zm0 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',benim:'M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z'};
+const G={konteyner:'M1 6h22v13H1zm3 3v7h2V9zm4 0v7h2V9zm4 0v7h2V9zm4 0v7h2V9z',sandik:'M3 4h18v16H3zm3 3v2.500L15.500 17H18v-2.500L8.500 7zm7 0l5 4V7zM6 13v4h5z',gorev:'M12 2l3 7 7 .6-5.300 4.700 1.600 7.200L12 17.600 5.700 21.500l1.600-7.200L2 9.600 9 9z',yan:'M3 4h18v12H11l-5 5v-5H3z',kasa:'M3 3h18v18H3zm9 4a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4z',kart:'M6 2h12v20H6zm6 5l-3.500 5 3.500 5 3.500-5z',arac:'M5 6h14l3 7v6h-3v-2H5v2H2v-6zm1.500 2L5 12h14l-1.500-4z',silah:'M2 6h20v5h-9l-1 3H9l-1 6H3l2-9H2z',garaj:'M12 3l10 6v12h-4v-9H6v9H2V9zM8 14h8v2H8zm0 4h8v2H8z',banka:'M12 2l10 6v2H2V8zM4 12h3v6H4zm6 0h4v6h-4zm7 0h3v6h-3zM2 20h20v2H2z',magaza:'M4 3h16l2 7H2zm0 9h16v9h-6v-6h-4v6H4z',sir:'M12 4c6 0 10 8 10 8s-4 8-10 8S2 12 2 12s4-8 10-8zm0 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',benim:'M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z'};
 const ico=c=>`<svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="${G[c]}"/></svg>`,dot=c=>`<i class="ic" style="background:${CATS[c][1]}">${ico(c)}</i>`;
 
 // ---------- harita görseli ----------
@@ -534,6 +535,11 @@ function tiles(vx,vy){const need=k*Math.min(devicePixelRatio||1,2)/10,lv=need>.7
 // ---------- mekânlar ----------
 let YER=[],tmp=null;
 fetch('mekanlar.json').then(r=>r.json()).then(d=>{YER=d.map(m=>({t:m[0],st:m[1],ar:m[2],X:(m[3]+8700)/10,Y:(9300-m[4])/10,ic:m[5]}));redraw();if(sel)pick(sel)}).catch(()=>{});
+// SCOOP konteynerleri: [id, sandık mı, x, y, adet, içinden çıkanlar, tarif, içinde özel araç]
+fetch('konteynerler.json').then(r=>r.json()).then(d=>{for(const [id,sn,x,y,n,ic,m,ar] of d){const t=sn?'SCOOP sandığı':'SCOOP konteyneri';
+  pin(id,sn?'sandik':'konteyner',ic.length?`${sn?'Sandık':'Konteyner'}: ${ic[0]}`:t,(n>1?n+' ':'')+t+(ar?', içinde özel araç':''),x,y,{d:esc(m.join('. ')),r:ic.length?'İçinden çıkabilir: '+esc(ic.join(', ')):'',
+   ac:sn?'Vurarak ya da levyeyle kırılır, özel alet gerekmez.':'Cut-Off Tool ister. Alet Bölüm 3\'teki Meet the Heders göreviyle gelir.'})}
+ cats();redraw()}).catch(()=>{});
 const DIR=['doğuda','kuzeydoğuda','kuzeyde','kuzeybatıda','batıda','güneybatıda','güneyde','güneydoğuda'];
 function where(p){if(!YER.length)return '';const a=YER.map(m=>[Math.hypot(m.X-p.X,m.Y-p.Y)*10,m]).filter(m=>m[0]<900).sort((x,y)=>x[0]-y[0]);if(!a.length)return '';
  const ar=a.find(m=>m[1].ar&&m[0]<500)?.[1].ar||'',st=a.find(m=>m[1].st&&m[0]<(p.ap?0:70))?.[1].st||'';
@@ -577,9 +583,9 @@ const X='<button class="x" data-x aria-label="Kapat">×</button>';
 function close(){sel=null;tmp=null;$('card').hidden=true;redraw()}
 function list(a){$('card').hidden=false;$('card').innerHTML=X+`<h2>Bu noktada ${a.length} işaret</h2><div class="lst">${a.map(p=>`<button data-pick="${p.id}">${dot(p.c)}<span>${esc(p.t)}</span></button>`).join('')}</div>`}
 function pick(id){const p=byId(id);if(!p)return;sel=id;$('card').hidden=false;
- $('card').innerHTML=X+`<h2>${esc(p.t)}</h2><p class="dim">${p.sub}</p>${p.code?`<div class="row"><p class="code">${p.code}</p><button class="lnk" data-copy="${p.code}">Kopyala</button></div>`:''}${p.pl?`<p><b>${p.pl}</b></p>`:''}${p.d?flag(p.d).replace('class="wh"',''):''}${p.r?`<p class="rew">${p.r}</p>`:''}${flag(p.n)}${where(p)}
+ $('card').innerHTML=X+`<h2>${esc(p.t)}</h2><p class="dim">${p.sub}</p>${p.code?`<div class="row"><p class="code">${p.code}</p><button class="lnk" data-copy="${p.code}">Kopyala</button></div>`:''}${p.pl?`<p><b>${p.pl}</b></p>`:''}${p.d?flag(p.d).replace('class="wh"',''):''}${p.r?`<p class="rew">${p.r}</p>`:''}${flag(p.n)}${p.ac?`<p><b>Nasıl açılır:</b> ${p.ac}</p>`:''}${where(p)}
  ${p.mi>=0?`<label>Ad<input type="text" id="pname" maxlength="60" value="${esc(p.t)}"></label><button class="lnk" data-del="${p.mi}">İğneyi sil</button>`:p.id==='yer'?`<button class="btn" data-keep>Kendi iğnelerime ekle</button>`:`<label class="chk">${chk(p.id,p.t)}Tamamlandı</label>`}
- ${p.ap||p.cf!=null?`<p class="wh">${[p.ap?'Konum yaklaşık, kesikli çerçeve bunu gösterir. Çevresine bak':'',p.cf!=null?CONF[p.cf]:''].filter(Boolean).join('. ')}.</p>`:''}`;redraw()}
+ ${p.ac?'<p class="wh">Oyuncu bildirimi; içerik her seferinde değişebilir. Kaynak: <a href="https://github.com/fbritoferreira/gta6">Open GTA 6 Map</a>.</p>':''}${p.ap||p.cf!=null?`<p class="wh">${[p.ap?'Konum yaklaşık, kesikli çerçeve bunu gösterir. Çevresine bak':'',p.cf!=null?CONF[p.cf]:''].filter(Boolean).join('. ')}.</p>`:''}`;redraw()}
 function show(id){const p=byId(id);if(!p)return;if(location.hash!=='#harita')location.hash='harita';route();sel=id;k=Math.max(k,p.ap?5:8);cx=p.X;cy=p.Y+(M.clientWidth<600?80/k:0);pick(id)}
 function cats(){$('cats').innerHTML=Object.entries(CATS).map(([c,v])=>{const a=allP().filter(p=>p.c===c),n=a.filter(p=>S.done[p.id]).length;return `<button data-cat="${c}" aria-pressed="${S.on.includes(c)}">${dot(c)}<span>${v[0]}</span><small>${c==='benim'?a.length:n+'/'+a.length}</small></button>`}).join('')}
 $('cats').onclick=e=>{const b=e.target.closest('[data-cat]');if(!b)return;const c=b.dataset.cat;S.on=S.on.includes(c)?S.on.filter(x=>x!==c):[...S.on,c];b.setAttribute('aria-pressed',S.on.includes(c));save();redraw()};
@@ -672,7 +678,7 @@ $('ipuclari').innerHTML=`<div class="hd"><h1>Bilmen gerekenler</h1><p>Para, ili�
 ["Banka soygunu",["22 banka var: 14 küçük, 8 kasa daireli.","Kasa dairesi patlatılamaz ve kırılamaz. Zırhlı aracı izle, görevli kapıyı açınca gir.","Anında dört yıldız gelir. Hızlı bir motosikletle kaç, sonra araç değiştir."]],
 ["Araç çalma",["Çalmadan önce WAiNK uygulamasıyla takip cihazına bak.","Takipsiz, standart ve gelişmiş takipli araçların alıcıları farklı.","Özel araçlar Pay 'N' Spray'de ücretle tescil edilir ve senin olur."]]
 ].map(([h,l])=>`<div class="box"><h2>${h}</h2><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>
-<div><h2 style="margin-bottom:10px">Kaynaklar</h2><p class="dim" style="max-width:72ch;margin-bottom:10px">Bilgiler bu rehberlerin arama özetlerinden ve açık kaynaklı bir derlemeden toplandı, oyun içinde denenmedi. Bir kod tutmazsa önce kaynağa bak.</p><ul class="src">${[["YANIS v18 topluluk haritası ve GTADB.org konum verisi, CC BY 4.0","https://map.gtadb.org"],["GamesRadar+, hileler","https://www.gamesradar.com/games/grand-theft-auto/gta-6-cheats/"],["PowerPyx, bütün sonlar","https://www.powerpyx.com/gta-6-all-endings-guide/"],["PC Gamer, sonlar","https://www.pcgamer.com/games/grand-theft-auto/gta-6-endings/"],["VGC, kasa şifreleri","https://www.videogameschronicle.com/guide/gta-6-safe-codes-every-safe-combination-location/"],["Dexerto, kasa şifreleri","https://www.dexerto.com/wikis/gta-6/safe-codes-and-locations/"],["Keen Gamer, bölümler ve görevler","https://www.keengamer.com/articles/guides/gta-6-walkthrough-all-chapters-and-story-missions-in-order/"],["PowerPyx, Flamingos kartları","https://www.powerpyx.com/gta-6-vice-city-flamingos-collectible-card-set-locations/"],["leonida-index, açık kaynak derleme","https://github.com/antonptrigger-cloud/leonida-index"]].map(([t,u])=>`<li><a href="${u}">${t}</a></li>`).join('')}</ul></div>`;
+<div><h2 style="margin-bottom:10px">Kaynaklar</h2><p class="dim" style="max-width:72ch;margin-bottom:10px">Bilgiler bu rehberlerin arama özetlerinden ve açık kaynaklı bir derlemeden toplandı, oyun içinde denenmedi. Bir kod tutmazsa önce kaynağa bak.</p><ul class="src">${[["YANIS v18 topluluk haritası ve GTADB.org konum verisi, CC BY 4.0","https://map.gtadb.org"],["Open GTA 6 Map (fbritoferreira), SCOOP konteynerleri, CC BY 4.0","https://github.com/fbritoferreira/gta6"],["GamesRadar+, Cut-Off Tool","https://www.gamesradar.com/games/grand-theft-auto/gta-6-cut-off-tool-how-to-unlock/"],["GamesRadar+, hileler","https://www.gamesradar.com/games/grand-theft-auto/gta-6-cheats/"],["PowerPyx, bütün sonlar","https://www.powerpyx.com/gta-6-all-endings-guide/"],["PC Gamer, sonlar","https://www.pcgamer.com/games/grand-theft-auto/gta-6-endings/"],["VGC, kasa şifreleri","https://www.videogameschronicle.com/guide/gta-6-safe-codes-every-safe-combination-location/"],["Dexerto, kasa şifreleri","https://www.dexerto.com/wikis/gta-6/safe-codes-and-locations/"],["Keen Gamer, bölümler ve görevler","https://www.keengamer.com/articles/guides/gta-6-walkthrough-all-chapters-and-story-missions-in-order/"],["PowerPyx, Flamingos kartları","https://www.powerpyx.com/gta-6-vice-city-flamingos-collectible-card-set-locations/"],["leonida-index, açık kaynak derleme","https://github.com/antonptrigger-cloud/leonida-index"]].map(([t,u])=>`<li><a href="${u}">${t}</a></li>`).join('')}</ul></div>`;
 
 // ---------- gezinme ve ortak olaylar ----------
 const NAV=[['harita','Harita'],['hikaye','Görevler'],['sonlar','Son ağacı'],['hileler','Hileler'],['sifreler','Şifreler'],['garaj','Araç ve silah'],['takip','Koleksiyon'],['ipuclari','İpuçları']],RUN={hikaye:story,sonlar:ends,hileler:cheats,sifreler:safes,garaj:gar,takip:track,harita:()=>{cats();redraw()}};

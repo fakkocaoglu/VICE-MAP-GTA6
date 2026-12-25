@@ -16,11 +16,13 @@ Sonra tarayıcıda `http://localhost:8000` adresine git.
 
 - `index.html`: sayfalar, stil, kod ve rehber verisi
 - `mekanlar.json`: mekân adları ve konumları
+- `konteynerler.json`: SCOOP konteyneri ve sandıklarının yerleri
 - `harita/`: harita karoları
 
 ## Kaynaklar ve lisans
 
 - Harita: YANIS v18 topluluk haritası, [GTADB.org](https://map.gtadb.org) deposundan, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.tr). Kırpıldı, birleştirildi ve WebP olarak yeniden sıkıştırıldı.
 - Konum verisi: GTADB.org ve katkıcıları, CC BY 4.0. Süzüldü ve sadeleştirildi.
+- SCOOP konteynerleri: [Open GTA 6 Map](https://github.com/fbritoferreira/gta6) (fbritoferreira), CC BY 4.0. Koordinatlar bu haritaya çevrildi, açıklamalar kısaltılıp Türkçeye uyarlandı.
 
 Bu bağımsız bir hayran projesidir. Rockstar Games veya Take-Two ile bağı yoktur; GTA adı ve oyun içeriği sahiplerine aittir. Bilgiler rehberlerden derlendi, oyun içinde denenmedi.
