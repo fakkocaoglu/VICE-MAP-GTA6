@@ -107,6 +107,8 @@ footer{background:var(--deep);padding:28px max(16px,3vw);font-size:14px;color:va
 }
 @media(max-width:480px){.bars>#cq{flex-basis:100%}.bars>[data-xb]{flex:1}#top b{width:92px;font-size:17px;white-space:normal}#card{left:8px;bottom:8px;width:calc(100% - 16px);max-height:55%}.dec dl{gap:10px}}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding:10px 0;border-top:1px solid var(--line)}.stack td{border:0;padding:2px 0}.stack .lnk{padding:0}}
+#kyer details{border-top:1px solid #ffffff2e}#kyer summary{min-height:48px;padding:12px 0;cursor:pointer;font-size:18px}#kyer summary small{opacity:.75;margin-left:8px;font-size:14px}
+#kyer ul{list-style:none;margin:12px 0 20px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:18px 32px}#kyer li{display:flex;gap:12px;align-items:flex-start;min-width:0}#kyer li input{flex:none}#kyer li p{margin:2px 0}
 </style></head><body>
 <header id="top"><b>Vice Map</b><nav aria-label="Sayfalar"></nav></header>
 <main>
@@ -114,6 +116,7 @@ footer{background:var(--deep);padding:28px max(16px,3vw);font-size:14px;color:va
  <div id="side"><h1>Leonida haritası</h1>
   <input type="search" id="q" placeholder="Yer, araç, silah, kart ara" aria-label="Haritada ara"><div id="res"></div>
   <div id="cats"></div>
+  <label class="hid">Kart serisi<select id="sesel"><option value="">Bütün seriler</option></select></label>
   <label class="hid">Görev bölümü<select id="chsel"><option value="0">Bütün bölümler</option><option value="1">Bölüm 1</option><option value="2">Bölüm 2</option><option value="3">Bölüm 3</option><option value="4">Bölüm 4</option><option value="5">Bölüm 5</option></select></label>
   <div class="row hid"><button class="btn" id="all">Hepsini aç</button><button class="btn" id="none">Temizle</button></div>
   <label class="chk hid"><input type="checkbox" id="hide">Tamamladıklarımı gizle</label>
@@ -132,7 +135,7 @@ footer{background:var(--deep);padding:28px max(16px,3vw);font-size:14px;color:va
 <section id="takip" data-p class="pg" hidden></section>
 <section id="ipuclari" data-p class="pg" hidden></section>
 </main>
-<footer hidden><p><a href="https://github.com/fakkocaoglu/VICE-MAP-GTA6/issues/new?template=hata.yml">Yanlış bir bilgi mi gördün? Hata bildir.</a></p><p>Vice Map bağımsız bir oyuncu rehberidir, Rockstar Games ile bağı yoktur. Bilgiler Aralık 2026 rehberlerinden derlendi; kaynakların ayrıştığı yerler işaretli. Harita, oyuncu topluluğunun çizdiği YANIS v18 haritasıdır; konum verisi GTADB.org ve katkıcılarınındır; SCOOP konteynerleri <a href="https://github.com/fbritoferreira/gta6">Open GTA 6 Map</a> (fbritoferreira) verisinden Türkçeye uyarlandı (hepsi <a href="https://creativecommons.org/licenses/by/4.0/deed.tr">CC BY 4.0</a>). Harita kırpıldı ve yeniden sıkıştırıldı, konumlar sadeleştirildi.</p></footer>
+<footer hidden><p><a href="https://github.com/fakkocaoglu/VICE-MAP-GTA6/issues/new?template=hata.yml">Yanlış bir bilgi mi gördün? Hata bildir.</a></p><p>Vice Map bağımsız bir oyuncu rehberidir, Rockstar Games ile bağı yoktur. Bilgiler Aralık 2026 rehberlerinden derlendi; kaynakların ayrıştığı yerler işaretli. Harita, oyuncu topluluğunun çizdiği YANIS v18 haritasıdır; konum verisi GTADB.org ve katkıcılarınındır; kart yerleri ve SCOOP konteynerleri <a href="https://github.com/fbritoferreira/gta6">Open GTA 6 Map</a> (fbritoferreira) verisinden Türkçeye uyarlandı (hepsi <a href="https://creativecommons.org/licenses/by/4.0/deed.tr">CC BY 4.0</a>). Harita kırpıldı ve yeniden sıkıştırıldı, konumlar sadeleştirildi.</p></footer>
 <div id="toast" role="status" hidden></div>
 <script>
 {
@@ -373,30 +376,30 @@ const SAFES=[
 
 // Kartlar: [ad, seri, sürüm, yer, x, y, yaklaşık]
 const CARDS=[
-["Julian Cruz","Flamingos","Gümüş","Carla's Pantry'nin arkasındaki iskeleden çatıya çık, balkon korkuluğunda.",-4869,-3422],
-["Mateo Caballero","Flamingos","Altın","Watson Bay su kulesinin tepesindeki kuş yuvası. Yaklaşık 2.700 $ eder.",-4915,-3241],
-["Mateo Caballero","Flamingos","Bronz","Dino Golf'ün yanındaki 2 numaralı vuruş kafesinin köşesi.",-4500,3837],
-["Mateo Caballero","Flamingos","Gümüş","NW 11th Pl'deki yeşil beyaz evin yatak odası penceresi.",-1080,1500,1],
-["Ulysses Whitlock","Flamingos","Gümüş","Penny Haus çatısı. Otoparktan asansör, sonra döner merdiven, helikopter pisti.",-770,-1248],
-["Charlie Spears","Flamingos","Standart","Little Cuba Souvenir Shop'un batısındaki mavi evde buzdolabının üstü.",-1250,20],
-["Angel Cienfuegos","Flamingos","Gümüş","Grace Ave'de önünde Cellerica bayrağı olan beyaz ev, garajdaki dolabın üstü.",-1414,2943],
-["Angel Cienfuegos","Flamingos","Açık mavi","Omega Pkwy'deki Xero benzinliği, personel odasında mikrodalganın üstü.",-3560,836],
-["Angel Cienfuegos","Flamingos","Pembe","Abismo Key güney sahili, plaj tuvaletlerinin arka çitindeki direk.",-5128,-7309],
-["Julian Hall","Flamingos","Standart","Balsero'daki Ron Stop'n'Snack, personel odasında mikrodalganın üstü.",-2100,900,1],
-["Christel","Flamingos","Kırmızı","Tyrone'un bulunduğu çatının güneybatı köşesi.",-1000,1330,1],
-["Kyle Lewicki","Narcos","Turkuaz","Dynamix Fitness'ın arka koridorunda, soyunma odası yanındaki bank.",-363,1504],
-["Christopher Schultz","Narcos","Standart","Eris Store'da personel kapısından gir, tam karşında.",-206,397],
-["Leroy Rook","Narcos","Bronz","Royal Bay Marina ikinci kat ofisindeki kasa.",-4569,-3300],
-["Otis Adams","Narcos","Turkuaz","Havalimanı merkez terminalinde siyah koltuğun üstü.",-2148,-595],
-["Andre Stevenson","Narcos","Standart","Evergreen Mall'daki Baller World vitrini, mankenlerin altı.",-18,4013],
-["Tusi Taufua","Manatees","Standart","Grand Majestic Gym'in mutfağı, bilardo masasının yanı.",-1038,-1266],
-["Dominic Brizzolato","Manatees","Altın","Oceanarium gösteri salonu, sahne fonundaki kaplumbağanın altı.",73,-1744],
-["Georgie Macklerath","Manatees","Gümüş","Surfside Drive'daki ayçiçekli sarı evin buzdolabı.",-2300,-5700,1],
-["Christian Freeman","Bilinmiyor","Gümüş","Gellhorn Drive-In tabelasının en üst iskelesi.",-6562,3977],
-["Badge","Club de Fútbol","Bronz","The Place'in çatısındaki futbol sahası, bank ve çantanın yanı.",-568,-729],
-["Gerry Northgate","Club de Fútbol","Standart","Güney sahilindeki cankurtaran kulesinin pervazındaki dergi.",1980,-420,1],
-["Alexander Avain","Bilinmiyor","Mavi","Hamlet LTD Food Mart'ın arka odası.",-2589,-3053],
-["Motel kartları (2 adet)","Çeşitli","","Starlet Motel'in içinde. Bölüm 2 bitmeden al.",-5366,3480]];
+["Julian Cruz","Vice City Flamingos","Gümüş","Carla's Pantry'nin arkasındaki iskeleden çatıya çık, balkon korkuluğunda.",-4858,-3426],
+["Mateo Caballero","Vice City Flamingos","Altın","Watson Bay su kulesinin tepesindeki kuş yuvası. Yaklaşık 2.700 $ eder.",-4913,-3241],
+["Mateo Caballero","Vice City Flamingos","Bronz","Dino Golf'ün yanındaki 2 numaralı vuruş kafesinin köşesi.",-4457,3902],
+["Mateo Caballero","Vice City Flamingos","Gümüş","NW 11th Pl'deki yeşil beyaz evin yatak odası penceresi.",-1129,1355],
+["Ulysses Whitlock","Vice City Flamingos","Gümüş","Penny Haus çatısı. Otoparktan asansör, sonra döner merdiven, helikopter pisti.",-738,-1270],
+["Charlie Spears","Vice City Flamingos","Standart","Little Cuba Souvenir Shop'un batısındaki mavi evde buzdolabının üstü.",-1262,21],
+["Angel Cienfuegos","Vice City Flamingos","Gümüş","Grace Ave'de önünde Cellerica bayrağı olan beyaz ev, garajdaki dolabın üstü.",-1210,2964],
+["Angel Cienfuegos","Vice City Flamingos","Açık mavi","Omega Pkwy'deki Xero benzinliği, personel odasında mikrodalganın üstü.",-3555,830],
+["Angel Cienfuegos","Vice City Flamingos","Pembe","Abismo Key güney sahili, plaj tuvaletlerinin arka çitindeki direk.",-5114,-7368],
+["Julian Hall","Vice City Flamingos","Standart","Balsero'daki Ron Stop'n'Snack, personel odasında mikrodalganın üstü.",-2767,909],
+["Christel","Jack of Hearts Dancers","Kırmızı","Tyrone'un bulunduğu çatının güneybatı köşesi.",-838,1401],
+["Kyle Lewicki","Vice City Narcos","Turkuaz","Dynamix Fitness'ın arka koridorunda, soyunma odası yanındaki bank.",-346,1507],
+["Christopher Schultz","Vice City Narcos","Standart","Eris Store'da personel kapısından gir, tam karşında.",-218,402],
+["Leroy Rook","Vice City Narcos","Bronz","Royal Bay Marina ikinci kat ofisindeki kasa.",-4575,-3235],
+["Otis Adams","Vice City Narcos","Turkuaz","Havalimanı merkez terminalinde siyah koltuğun üstü.",-2317,-754],
+["Andre Stevenson","Vice City Narcos","Standart","Evergreen Mall'daki Baller World vitrini, mankenlerin altı.",-43,4011],
+["Tusi Taufua","Vice City Manatees","Standart","Grand Majestic Gym'in mutfağı, bilardo masasının yanı.",-1035,-1288],
+["Dominic Brizzolato","Vice City Manatees","Altın","Oceanarium gösteri salonu, sahne fonundaki kaplumbağanın altı.",62,-1733],
+["Georgie Macklerath","Vice City Manatees","Gümüş","Surfside Drive'daki ayçiçekli sarı evin buzdolabı.",-2253,-5912],
+["Christian Freeman","Liberty City Swingers","Gümüş","Gellhorn Drive-In tabelasının en üst iskelesi.",-6336,3982],
+["Badge","Vice City Club de Fútbol","Bronz","The Place'in çatısındaki futbol sahası, bank ve çantanın yanı.",-590,-734],
+["Gerry Northgate","Vice City Club de Fútbol","Standart","Güney sahilindeki cankurtaran kulesinin pervazındaki dergi.",2160,-704],
+["Alexander Avain","Liberty City Penetrators","Mavi","Hamlet LTD Food Mart'ın arka odası.",-2583,-3052],
+["Bryson Powers ve Victor Maravilla","Vice City Narcos, Los Santos Corkers","","Starlet Motel'in içinde. Bölüm 2 bitmeden al.",-5366,3480]];
 const SETS=[["Vice City Flamingos",24],["Vice City Narcos",24],["Vice City Manatees",24],["Vice City Club de Fútbol",30],["Liberty City Swingers",24],["Liberty City Penetrators",24],["Liberty City Wrath",24],["Los Santos Corkers",24],["Los Santos Panic",24],["Los Santos Pounders",24],["Backyard Wrestling",12],["America's Next Top Hooker",24],["Delights Dancers",18],["Jack of Hearts Dancers",36],["Nine1Nine Dancers",36],["The Legends of Ratface",36],["Right Wing: America's Hero",36],["Ed Comics Universe",36]];
 
 // Araçlar: [ad, tür, yer, not, x, y, güven, yaklaşık]
@@ -492,7 +495,7 @@ const HUND=[["Hikâye",1,"Hikâyeyi bitir. Liste ondan sonra görünür."],["İs
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const low=s=>s.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i');
 const KEY='flamingo-pusulasi-1';
-let S={done:{},num:{},mine:[],on:['gorev','kasa','kart','arac','silah','benim'],xb:0,sp:0,open:{},calc:{rel:4,pro:'P',sav:2,men:'v',fin:'y'}};
+let S={done:{},num:{},mine:[],on:['gorev','kasa','arac','silah','benim'],xb:0,sp:0,open:{},calc:{rel:4,pro:'P',sav:2,men:'v',fin:'y'}};
 try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 let tt;const toast=t=>{$('toast').textContent=t;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,1800)};
@@ -507,7 +510,11 @@ const P=[],pin=(id,c,t,sub,x,y,o={})=>P.push({id,c,t,sub,X:(x+8700)/10,Y:(9300-y
 CH.forEach(c=>c.m.forEach((m,i)=>pin(`g${c.n}-${i}`,'gorev',m[0],`Bölüm ${c.n}, görev ${i+1}. ${WHO[m[1]]}`,m[2],m[3],{ch:c.n,pl:m[4],d:m[5],r:m[6],n:m[7],ms:/KAÇIR/.test(m[7])})));
 SIDE.forEach((s,i)=>pin('y'+i,'yan',s[0],s[1]+(s[7]?'. Yabancılar ödülüne sayılır':''),s[5],s[6],{pl:s[2],d:s[3],r:s[4],ap:s[8],ms:/KAÇIR|kaçırıl/.test(s[3])}));
 SAFES.forEach((s,i)=>pin('k'+i,'kasa',s[0],s[3]+' şifresi, '+s[1],s[6],s[7],{code:s[2],d:s[4],r:s[5],cf:s[8],ap:s[9],ms:/Vanessa/.test(s[0])}));
-CARDS.forEach((s,i)=>pin('c'+i,'kart',s[0]+(s[2]?` (${s[2]})`:''),'Kart serisi: '+s[1],s[4],s[5],{d:s[3],ap:s[6],ms:/Motel/.test(s[0])}));
+CARDS.forEach((s,i)=>pin('c'+i,'kart',s[0]+(s[2]?` (${s[2]})`:''),'Kart serisi: '+s[1],s[4],s[5],{d:s[3],se:SETS.findIndex(x=>s[1].startsWith(x[0])),ms:/Starlet/.test(s[3])}));
+// Kartlar: [id, seri no, ad, varyant, x, y, tarif]
+const SAD=i=>SETS[i]?SETS[i][0]:'Çeşitli';
+fetch('kartlar.json').then(r=>r.json()).then(d=>{for(const [id,se,n,v,x,y,t] of d)pin(id,'kart',(n||'Adı bildirilmemiş kart')+(v?` (${v})`:''),'Kart serisi: '+SAD(se),x,y,{se,d:esc(t),ms:/Bölüm 2'den sonra|Skunk Ape/.test(t),kb:1});
+ cats();redraw();if(cur==='takip')track()}).catch(()=>{});
 CARS.forEach((s,i)=>pin('a'+i,'arac',s[0],s[1],s[4],s[5],{pl:s[2],d:s[3],cf:s[6],ap:s[7],ms:/Vanessa/.test(s[0])}));
 GUNS.forEach((s,i)=>pin('s'+i,'silah',s[0],s[1],s[4],s[5],{pl:s[2],d:s[3],cf:s[6],ap:s[7],ms:/KAÇIR/.test(s[3])}));
 GARAGES.forEach((s,i)=>pin('p'+i,'garaj',s[0],'Satın alınabilir garaj',s[2],s[3],{r:s[1],ap:!s[4]}));
@@ -549,7 +556,7 @@ function where(p){if(!YER.length)return '';const a=YER.map(m=>[Math.hypot(m.X-p.
 // ---------- harita davranışı ----------
 const M=$('map');let k=1,cx=520,cy=830,W=800,H=700,sel=null,placing=false,raf=0;
 const minK=()=>Math.min(W/1240,H/1760),clampV=()=>{k=Math.max(minK(),Math.min(24,k));cx=Math.max(-100,Math.min(1200,cx));cy=Math.max(-40,Math.min(1720,cy))};
-const shown=()=>{const c=+$('chsel').value;return allP().filter(p=>($('miss').checked?p.ms:S.on.includes(p.c))&&(p.c!=='gorev'||!c||p.ch===c)&&!($('hide').checked&&S.done[p.id])||p.id===sel)};
+const shown=()=>{const c=+$('chsel').value,se=$('sesel').value;return allP().filter(p=>($('miss').checked?p.ms:S.on.includes(p.c))&&(p.c!=='gorev'||!c||p.ch===c)&&(p.c!=='kart'||se===''||p.se===+se)&&!($('hide').checked&&S.done[p.id])||p.id===sel)};
 let groups=[];
 function draw(){raf=0;clampV();const vx=cx-W/2/k,vy=cy-H/2/k;tiles(vx,vy);
  const cs=[];for(const p of shown()){const x=(p.X-vx)*k,y=(p.Y-vy)*k;if(x<-60||y<-60||x>W+60||y>H+60)continue;const g=p.id===sel?0:cs.find(c=>!c.solo&&Math.hypot(c.x-x,c.y-y)<34);if(g)g.a.push(p);else cs.push({x,y,a:[p],solo:p.id===sel})}
@@ -585,14 +592,16 @@ function list(a){$('card').hidden=false;$('card').innerHTML=X+`<h2>Bu noktada ${
 function pick(id){const p=byId(id);if(!p)return;sel=id;$('card').hidden=false;
  $('card').innerHTML=X+`<h2>${esc(p.t)}</h2><p class="dim">${p.sub}</p>${p.code?`<div class="row"><p class="code">${p.code}</p><button class="lnk" data-copy="${p.code}">Kopyala</button></div>`:''}${p.pl?`<p><b>${p.pl}</b></p>`:''}${p.d?flag(p.d).replace('class="wh"',''):''}${p.r?`<p class="rew">${p.r}</p>`:''}${flag(p.n)}${p.ac?`<p><b>Nasıl açılır:</b> ${p.ac}</p>`:''}${where(p)}
  ${p.mi>=0?`<label>Ad<input type="text" id="pname" maxlength="60" value="${esc(p.t)}"></label><button class="lnk" data-del="${p.mi}">İğneyi sil</button>`:p.id==='yer'?`<button class="btn" data-keep>Kendi iğnelerime ekle</button>`:`<label class="chk">${chk(p.id,p.t)}Tamamlandı</label>`}
- ${p.ac?'<p class="wh">Oyuncu bildirimi; içerik her seferinde değişebilir. Kaynak: <a href="https://github.com/fbritoferreira/gta6">Open GTA 6 Map</a>.</p>':''}${p.ap||p.cf!=null?`<p class="wh">${[p.ap?'Konum yaklaşık, kesikli çerçeve bunu gösterir. Çevresine bak':'',p.cf!=null?CONF[p.cf]:''].filter(Boolean).join('. ')}.</p>`:''}`;redraw()}
+ ${p.kb?'<p class=\"wh\">Oyuncu bildirimi. Kaynak: <a href=\"https://github.com/fbritoferreira/gta6\">Open GTA 6 Map</a>.</p>':p.ac?'<p class="wh">Oyuncu bildirimi; içerik her seferinde değişebilir. Kaynak: <a href="https://github.com/fbritoferreira/gta6">Open GTA 6 Map</a>.</p>':''}${p.ap||p.cf!=null?`<p class="wh">${[p.ap?'Konum yaklaşık, kesikli çerçeve bunu gösterir. Çevresine bak':'',p.cf!=null?CONF[p.cf]:''].filter(Boolean).join('. ')}.</p>`:''}`;redraw()}
 function show(id){const p=byId(id);if(!p)return;if(location.hash!=='#harita')location.hash='harita';route();sel=id;k=Math.max(k,p.ap?5:8);cx=p.X;cy=p.Y+(M.clientWidth<600?80/k:0);pick(id)}
-function cats(){$('cats').innerHTML=Object.entries(CATS).map(([c,v])=>{const a=allP().filter(p=>p.c===c),n=a.filter(p=>S.done[p.id]).length;return `<button data-cat="${c}" aria-pressed="${S.on.includes(c)}">${dot(c)}<span>${v[0]}</span><small>${c==='benim'?a.length:n+'/'+a.length}</small></button>`}).join('')}
-$('cats').onclick=e=>{const b=e.target.closest('[data-cat]');if(!b)return;const c=b.dataset.cat;S.on=S.on.includes(c)?S.on.filter(x=>x!==c):[...S.on,c];b.setAttribute('aria-pressed',S.on.includes(c));save();redraw()};
-$('all').onclick=()=>{S.on=Object.keys(CATS);save();cats();redraw()};$('none').onclick=()=>{S.on=[];save();cats();redraw()};
+function cats(){$('cats').innerHTML=Object.entries(CATS).map(([c,v])=>{const se=c==='kart'?$('sesel').value:'',a=allP().filter(p=>p.c===c&&(se===''||p.se===+se)),n=a.filter(p=>S.done[p.id]).length;return `<button data-cat="${c}" aria-pressed="${S.on.includes(c)}">${dot(c)}<span>${se===''?v[0]:'Kart: '+SAD(se)+' ×'}</span><small>${c==='benim'?a.length:n+'/'+a.length}</small></button>`}).join('')}
+$('cats').onclick=e=>{const b=e.target.closest('[data-cat]');if(!b)return;const c=b.dataset.cat;if(c==='kart'&&$('sesel').value!==''){$('sesel').value='';cats();redraw();return}S.on=S.on.includes(c)?S.on.filter(x=>x!==c):[...S.on,c];b.setAttribute('aria-pressed',S.on.includes(c));save();redraw()};
+$('all').onclick=()=>{$('sesel').value='';S.on=Object.keys(CATS);save();cats();redraw()};$('none').onclick=()=>{S.on=[];save();cats();redraw()};
 $('zi').onclick=()=>zoomAt(1.5);$('zo').onclick=()=>zoomAt(1/1.5);$('zf').onclick=fit;
 $('add').onclick=()=>{placing=!placing;M.classList.toggle('place',placing);$('add').setAttribute('aria-pressed',placing);if(placing)toast('Haritada bir noktaya dokun')};
 for(const i of['hide','miss','chsel'])$(i).onchange=redraw;
+$('sesel').innerHTML+=SETS.map((s,i)=>`<option value="${i}">${s[0]}</option>`).join('')+'<option value="18">Çeşitli</option>';
+$('sesel').onchange=()=>{if($('sesel').value!==''&&!S.on.includes('kart')){S.on.push('kart');save()}cats();redraw()};
 $('q').oninput=()=>{const q=low($('q').value.trim());if(q.length<2){$('res').innerHTML='';return}
  const a=allP().filter(p=>p.id!=='yer'&&low([p.t,p.sub,p.pl,p.d,p.code].join(' ')).includes(q)).slice(0,9).map(p=>`<button data-pick="${p.id}">${dot(p.c)}<span>${esc(p.t)}</span></button>`);
  const y=[];for(let i=0;i<YER.length&&y.length<8;i++){const m=YER[i];if(m.t&&low(m.t).includes(q))y.push(`<button data-yer="${i}">${dot('benim')}<span>${esc(m.t)}<br><small class="dim">${esc([m.st,m.ar].filter(Boolean).join(', '))}</small></span></button>`)}
@@ -662,7 +671,7 @@ function sumT(){const h=HUND.filter((x,i)=>(S.num['h'+i]||0)>=x[1]).length,s=SET
 function track(){$('takip').innerHTML=`<div class="hd"><h1>Koleksiyon ve %100</h1><p id="ts" style="font-size:20px"></p><p>Oyundaki liste İlerleme, İstatistikler, %100 altında ve hikâyeden sonra açılır. Hiçbir madde kalıcı olarak kaçmaz.</p></div>
  <div><h2>%100 listesi</h2><div class="cols">${HUND.map((h,i)=>cnt('h'+i,h[0],h[1],h[2])).join('')}</div></div>
  <div><h2>480 kart, 18 seri</h2><p class="dim" style="margin:6px 0">Üç seri bir kupa, on beş seri %100 için yeter. Rehincide sattığın kart koleksiyonda sayılmaya devam eder.</p><div class="cols">${SETS.map((h,i)=>cnt('s'+i,h[0],h[1],h[0].includes('Flamingos')?'Bubblegum hilesini açar':'')).join('')}</div></div>
- <div><h2 style="margin-bottom:12px">Yeri bilinen kartlar</h2><p class="dim" style="margin-bottom:12px">Tam 480'lik liste değil: konumu tarif edilmiş ${CARDS.length} kayıt.</p><div class="grid">${CARDS.map((c,i)=>`<div class="it"><h3>${c[0]}</h3>${chk('c'+i,c[0])}<p class="wh">${[c[1],c[2]].filter(Boolean).join(', ')}</p><p>${c[3]}</p>${go('c'+i)}</div>`).join('')}</div></div>
+ <div id="kyer"><h2>Kartların yerleri</h2><p class="dim" style="margin:6px 0 12px;max-width:72ch">Oyuncuların bildirdiği ${allP().filter(p=>p.c==='kart').length} yer, seriye göre. Aynı kartın birden çok yeri ya da rengi olabilir. Yerler oyun içinde denenmedi.</p>${[...SETS.map((s,i)=>i),18].map(i=>{const a=P.filter(p=>p.c==='kart'&&p.se===i),n=a.filter(p=>S.done[p.id]).length;return a.length?`<details class="seri"><summary><b>${SAD(i)}</b> <small><span data-sn="${i}">${n}</span>/${a.length} işaretli</small></summary><button class="btn" data-seri="${i}">Seriyi haritada göster</button><ul>${a.map(p=>`<li>${chk(p.id,p.t)}<div><b>${p.t}</b>${p.d?`<p>${p.d}</p>`:''}${go(p.id)}</div></li>`).join('')}</ul></details>`:''}).join('')}</div>
  <div class="box"><h2>İlerlemeni taşı</h2><p>İlerleme bu tarayıcıda saklanır. Başka cihaza geçirmek için kodu kopyala, orada yapıştır.</p><div class="bars" style="margin-top:12px"><button class="btn" id="exp">Yedek kodunu kopyala</button><input type="text" id="imp" placeholder="Yedek kodunu yapıştır" aria-label="Yedek kodu"><button class="btn" id="imb">Yükle</button></div></div>`;sumT();
  $('exp').onclick=()=>copy(btoa(unescape(encodeURIComponent(JSON.stringify(S)))));
  $('imb').onclick=()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob($('imp').value.trim()))));if(typeof o.done!=='object'||typeof o.num!=='object'||!Array.isArray(o.mine))throw 0;
@@ -678,7 +687,7 @@ $('ipuclari').innerHTML=`<div class="hd"><h1>Bilmen gerekenler</h1><p>Para, ili�
 ["Banka soygunu",["22 banka var: 14 küçük, 8 kasa daireli.","Kasa dairesi patlatılamaz ve kırılamaz. Zırhlı aracı izle, görevli kapıyı açınca gir.","Anında dört yıldız gelir. Hızlı bir motosikletle kaç, sonra araç değiştir."]],
 ["Araç çalma",["Çalmadan önce WAiNK uygulamasıyla takip cihazına bak.","Takipsiz, standart ve gelişmiş takipli araçların alıcıları farklı.","Özel araçlar Pay 'N' Spray'de ücretle tescil edilir ve senin olur."]]
 ].map(([h,l])=>`<div class="box"><h2>${h}</h2><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>
-<div><h2 style="margin-bottom:10px">Kaynaklar</h2><p class="dim" style="max-width:72ch;margin-bottom:10px">Bilgiler bu rehberlerin arama özetlerinden ve açık kaynaklı bir derlemeden toplandı, oyun içinde denenmedi. Bir kod tutmazsa önce kaynağa bak.</p><ul class="src">${[["YANIS v18 topluluk haritası ve GTADB.org konum verisi, CC BY 4.0","https://map.gtadb.org"],["Open GTA 6 Map (fbritoferreira), SCOOP konteynerleri, CC BY 4.0","https://github.com/fbritoferreira/gta6"],["GamesRadar+, Cut-Off Tool","https://www.gamesradar.com/games/grand-theft-auto/gta-6-cut-off-tool-how-to-unlock/"],["GamesRadar+, hileler","https://www.gamesradar.com/games/grand-theft-auto/gta-6-cheats/"],["PowerPyx, bütün sonlar","https://www.powerpyx.com/gta-6-all-endings-guide/"],["PC Gamer, sonlar","https://www.pcgamer.com/games/grand-theft-auto/gta-6-endings/"],["VGC, kasa şifreleri","https://www.videogameschronicle.com/guide/gta-6-safe-codes-every-safe-combination-location/"],["Dexerto, kasa şifreleri","https://www.dexerto.com/wikis/gta-6/safe-codes-and-locations/"],["Keen Gamer, bölümler ve görevler","https://www.keengamer.com/articles/guides/gta-6-walkthrough-all-chapters-and-story-missions-in-order/"],["PowerPyx, Flamingos kartları","https://www.powerpyx.com/gta-6-vice-city-flamingos-collectible-card-set-locations/"],["leonida-index, açık kaynak derleme","https://github.com/antonptrigger-cloud/leonida-index"]].map(([t,u])=>`<li><a href="${u}">${t}</a></li>`).join('')}</ul></div>`;
+<div><h2 style="margin-bottom:10px">Kaynaklar</h2><p class="dim" style="max-width:72ch;margin-bottom:10px">Bilgiler bu rehberlerin arama özetlerinden ve açık kaynaklı bir derlemeden toplandı, oyun içinde denenmedi. Bir kod tutmazsa önce kaynağa bak.</p><ul class="src">${[["YANIS v18 topluluk haritası ve GTADB.org konum verisi, CC BY 4.0","https://map.gtadb.org"],["Open GTA 6 Map (fbritoferreira), kartlar ve SCOOP konteynerleri, CC BY 4.0","https://github.com/fbritoferreira/gta6"],["GamesRadar+, Cut-Off Tool","https://www.gamesradar.com/games/grand-theft-auto/gta-6-cut-off-tool-how-to-unlock/"],["GamesRadar+, hileler","https://www.gamesradar.com/games/grand-theft-auto/gta-6-cheats/"],["PowerPyx, bütün sonlar","https://www.powerpyx.com/gta-6-all-endings-guide/"],["PC Gamer, sonlar","https://www.pcgamer.com/games/grand-theft-auto/gta-6-endings/"],["VGC, kasa şifreleri","https://www.videogameschronicle.com/guide/gta-6-safe-codes-every-safe-combination-location/"],["Dexerto, kasa şifreleri","https://www.dexerto.com/wikis/gta-6/safe-codes-and-locations/"],["Keen Gamer, bölümler ve görevler","https://www.keengamer.com/articles/guides/gta-6-walkthrough-all-chapters-and-story-missions-in-order/"],["PowerPyx, Flamingos kartları","https://www.powerpyx.com/gta-6-vice-city-flamingos-collectible-card-set-locations/"],["leonida-index, açık kaynak derleme","https://github.com/antonptrigger-cloud/leonida-index"]].map(([t,u])=>`<li><a href="${u}">${t}</a></li>`).join('')}</ul></div>`;
 
 // ---------- gezinme ve ortak olaylar ----------
 const NAV=[['harita','Harita'],['hikaye','Görevler'],['sonlar','Son ağacı'],['hileler','Hileler'],['sifreler','Şifreler'],['garaj','Araç ve silah'],['takip','Koleksiyon'],['ipuclari','İpuçları']],RUN={hikaye:story,sonlar:ends,hileler:cheats,sifreler:safes,garaj:gar,takip:track,harita:()=>{cats();redraw()}};
@@ -687,10 +696,10 @@ function route(){const h=location.hash.slice(1),p=NAV.some(n=>n[0]===h)?h:'harit
  document.querySelectorAll('#top a').forEach(a=>{if(a.hash==='#'+p){a.setAttribute('aria-current','page');const n=a.parentNode;n.scrollLeft=a.offsetLeft-n.offsetLeft-40}else a.removeAttribute('aria-current')});RUN[p]?.();scrollTo(0,0)}
 addEventListener('hashchange',route);
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.go)show(d.go);else if(d.pick){const p=byId(d.pick);if(b.closest('#res')){$('q').value='';$('res').innerHTML='';k=Math.max(k,p.ap?5:8);cx=p.X;cy=p.Y+(W<600?80/k:0)}pick(d.pick)}else if(d.yer){const m=YER[d.yer];tmp={id:'yer',c:'benim',t:m.t,sub:'Haritadaki mekân',X:m.X,Y:m.Y};$('q').value='';$('res').innerHTML='';k=Math.max(k,8);cx=m.X;cy=m.Y+(W<600?80/k:0);pick('yer')}else if('keep'in d){S.mine.push([tmp.t,tmp.X,tmp.Y]);tmp=null;if(!S.on.includes('benim'))S.on.push('benim');save();cats();pick('u'+(S.mine.length-1))}else if('x'in d)close();else if(d.copy)copy(d.copy);
+ if(d.go)show(d.go);else if(d.seri){$('sesel').value=d.seri;$('hide').checked=$('miss').checked=false;S.on=['kart'];save();close();location.hash='harita';setTimeout(()=>document.querySelector('[data-cat=kart]').scrollIntoView({block:'nearest',inline:'center'}),50)}else if(d.pick){const p=byId(d.pick);if(b.closest('#res')){$('q').value='';$('res').innerHTML='';k=Math.max(k,p.ap?5:8);cx=p.X;cy=p.Y+(W<600?80/k:0)}pick(d.pick)}else if(d.yer){const m=YER[d.yer];tmp={id:'yer',c:'benim',t:m.t,sub:'Haritadaki mekân',X:m.X,Y:m.Y};$('q').value='';$('res').innerHTML='';k=Math.max(k,8);cx=m.X;cy=m.Y+(W<600?80/k:0);pick('yer')}else if('keep'in d){S.mine.push([tmp.t,tmp.X,tmp.Y]);tmp=null;if(!S.on.includes('benim'))S.on.push('benim');save();cats();pick('u'+(S.mine.length-1))}else if('x'in d)close();else if(d.copy)copy(d.copy);
  else if(d.del){S.mine.splice(+d.del,1);save();cats();close()}
  else if(d.ch){curCh=+d.ch;story()}else if(d.open){S.open[d.open]=1;save();story()}else if(d.chall){CH[d.chall-1].m.forEach((_,i)=>S.done[`g${d.chall}-${i}`]=1);curCh=Math.min(5,+d.chall+1);save();story();scrollTo(0,0)}});
-document.addEventListener('change',e=>{const id=e.target.dataset.done;if(!id)return;if(e.target.checked)S.done[id]=1;else delete S.done[id];save();if(cur==='harita'){cats();redraw()}else if(cur==='hikaye'){story();$('hikaye').querySelector(`[data-done="${id}"]`)?.focus({preventScroll:true})}});
+document.addEventListener('change',e=>{const id=e.target.dataset.done;if(!id)return;if(e.target.checked)S.done[id]=1;else delete S.done[id];save();if(cur==='harita'){cats();redraw()}else if(cur==='takip'){const p=byId(id),q=p&&$('takip').querySelector(`[data-sn="${p.se}"]`);if(q)q.textContent=P.filter(x=>x.c==='kart'&&x.se===p.se&&S.done[x.id]).length}else if(cur==='hikaye'){story();$('hikaye').querySelector(`[data-done="${id}"]`)?.focus({preventScroll:true})}});
 route();
 }
 </script></body></html>
