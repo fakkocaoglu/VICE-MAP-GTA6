@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Vice Map: GTA 6 haritası ve Türkçe rehber</title>
+<meta name="description" content="GTA 6 için Türkçe etkileşimli harita ve rehber: görevler, kasa şifreleri, hile kodları, koleksiyon kartları, özel araçlar ve bütün sonlar. Resmî olmayan hayran projesi.">
+<link rel="canonical" href="https://fakkocaoglu.github.io/VICE-MAP-GTA6/"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23ff6b7f'/%3E%3Cpath d='M12 4a6 6 0 0 0-6 6c0 4 6 10 6 10s6-6 6-10a6 6 0 0 0-6-6z' fill='%2307303a'/%3E%3C/svg%3E">
+<meta property="og:title" content="Vice Map: GTA 6 haritası ve Türkçe rehber"><meta property="og:description" content="GTA 6 için Türkçe etkileşimli harita ve rehber: görevler, kasa şifreleri, hile kodları, koleksiyon kartları, özel araçlar ve bütün sonlar. Resmî olmayan hayran projesi."><meta property="og:url" content="https://fakkocaoglu.github.io/VICE-MAP-GTA6/"><meta property="og:type" content="website"><meta property="og:locale" content="tr_TR">
+<meta name="claude:search" content="Türkçe, etkileşimli GTA 6 oyuncu rehberi. Filtreli Leonida haritası, kasa ve garaj şifreleri, koleksiyon kartları, özel araç ve silahlar, bölüm bölüm görev akışı, son ağacı, 61 hile kodu ve yüzde 100 takibi. Sokak ve bina ayrıntılı harita, koyu turkuaz sayfalar, flamingo pembesi üst çubuk. Interactive map, walkthrough, cheats and safe codes companion.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Shrikhand&display=swap">
+<style>
+:root{color-scheme:dark;--sea:#07343c;--deep:#04262d;--pan:#0c444d;--line:#1f5d66;--ink:#fdf3dc;--dim:#a9cbc8;--pink:#ff6b7f;--sand:#f0d9a6;--sun:#ffd76a;--on:#3a0711}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--sea);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0}h1{font:400 clamp(32px,5vw,50px)/1.05 Shrikhand,Georgia,serif}h2{font-size:26px;line-height:1.15;font-weight:800}h3{font-size:18px;font-weight:700}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+a{color:var(--sun)}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.dim{color:var(--dim)}.scroll{overflow-x:auto}
+input[type=search],input[type=text],input[type=number],select,textarea{background:var(--deep);border:1px solid var(--line);border-radius:10px;padding:0 12px;min-height:44px;width:100%}
+textarea{padding:10px 12px}
+.btn{background:var(--pan);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 16px;font-weight:600;white-space:nowrap}
+.btn:hover{border-color:var(--sand)}.btn.p{background:var(--pink);border-color:var(--pink);color:var(--on);font-weight:700}
+.btn[aria-pressed=true],.seg [aria-pressed=true]{background:var(--sand);border-color:var(--sand);color:#2b2207}
+.lnk{background:none;border:0;padding:8px 0;min-height:44px;color:var(--sun);font-weight:600;text-align:start;text-decoration:underline;text-underline-offset:3px}
+/* üst çubuk */
+#top{background:var(--pink);color:var(--on);display:flex;align-items:center;gap:20px;padding:0 max(16px,2vw);height:60px;position:sticky;top:0;z-index:30}
+#top b{font:400 23px/1 Shrikhand,Georgia,serif;white-space:nowrap;flex:none}
+#top nav{flex:1;min-width:0;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;height:100%}
+#top a{flex:none;color:inherit;text-decoration:none;font-weight:700;padding:0 13px;display:flex;align-items:center;border-bottom:4px solid transparent;border-top:4px solid transparent}
+#top a[aria-current]{border-bottom-color:var(--on)}#top a:hover{background:#ff8292}
+#top :focus-visible{outline-color:var(--on);outline-offset:-4px}
+/* harita */
+#harita{display:grid;grid-template-columns:330px minmax(0,1fr);height:calc(100dvh - 60px)}
+#side{background:var(--sea);padding:16px;overflow-y:auto;display:flex;flex-direction:column;gap:14px}
+#side h1{font-size:30px}
+#cats{display:grid;gap:4px}
+#cats button{display:flex;align-items:center;gap:10px;background:none;border:0;border-radius:9px;min-height:44px;padding:0 8px;text-align:start;font-weight:600;opacity:.5}
+#cats button[aria-pressed=true]{background:var(--pan);opacity:1}#cats span{flex:1}#cats small{font-size:14px;font-variant-numeric:tabular-nums}
+.ic{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none;color:#10262a}.ic svg{width:17px;height:17px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>.btn{flex:1}
+#res{display:grid;gap:2px}#res button{background:none;border:0;border-radius:8px;text-align:start;padding:8px;display:flex;gap:10px;align-items:center;min-height:44px}#res button:hover{background:var(--pan)}
+#map{position:relative;overflow:hidden;background:#2c67a4;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#map.drag{cursor:grabbing}#map.place{cursor:crosshair}
+#pins,#labs{position:absolute;inset:0;pointer-events:none}
+#pins button{position:absolute;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:2px solid #10262a;padding:0;display:grid;place-items:center;color:#10262a;pointer-events:auto;box-shadow:0 2px 0 #0005}
+#pins button::after{content:"";position:absolute;inset:-7px}
+#pins svg{width:17px;height:17px}#pins .cl{background:#10262a;color:var(--ink);font-weight:800;font-size:14px;width:36px;height:36px;margin:-18px 0 0 -18px;border-color:var(--sand)}
+#pins .done{opacity:.42}#pins .sel{outline:4px solid #fff;z-index:3}
+#labs b{position:absolute;left:0;top:0;white-space:nowrap;color:#fff;font-weight:800;font-size:16px;line-height:1.1;text-shadow:0 0 3px #0b2b33,0 0 3px #0b2b33,0 0 5px #0b2b33,0 1px 2px #0b2b33}
+#labs .d{font-size:14px;font-weight:700}#labs .w{font-style:italic;color:#d4f3ff}#labs .p{font-size:13px;font-weight:700;background:#07303a;color:#fdf3dc;border-radius:6px;padding:3px 7px;text-shadow:none}
+#labs .m{font-size:13px;font-weight:600;color:#13262b;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 4px #fff}
+#tiles{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none}#tiles img{position:absolute;max-width:none}
+#cr{position:absolute;right:0;bottom:0;margin:0;background:#07303ad9;font-size:13px;padding:3px 8px;border-start-start-radius:8px}#cr a{color:inherit}
+#pins .ap{border-style:dashed;border-color:#fff}.nr{border-top:1px solid var(--line);margin-top:10px;padding-top:10px}.nr ul{margin:2px 0 0;padding-inline-start:20px}.nr li{overflow-wrap:anywhere}
+#zoom{position:absolute;right:14px;top:14px;display:grid;gap:8px}#zoom .btn{width:46px;padding:0;font-size:22px;background:var(--sea)}
+#card{position:absolute;left:16px;bottom:16px;width:min(380px,calc(100% - 32px));max-height:62%;overflow:auto;background:var(--sea);border-radius:16px;padding:18px;box-shadow:0 10px 30px #0007;cursor:auto;touch-action:auto;user-select:text;-webkit-user-select:text}
+#card h2{font-size:21px;padding-inline-end:44px}#card .x{position:absolute;right:8px;top:8px;width:44px;height:44px;border:0;background:none;font-size:24px}
+#card .code{margin:10px 0}#card .lst{display:grid;gap:2px;margin-top:8px}
+#card .lst button{background:var(--pan);border:0;border-radius:8px;min-height:44px;text-align:start;padding:6px 10px;display:flex;gap:10px;align-items:center}
+.code{font-weight:800;font-size:30px;letter-spacing:.06em;color:var(--sun);font-variant-numeric:tabular-nums;line-height:1.1}
+/* sayfalar */
+.pg{max-width:1240px;margin:auto;padding:36px max(16px,3vw) 56px;display:grid;gap:34px}
+.hd{display:grid;gap:10px;max-width:70ch}
+.chk{display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:9px 0;cursor:pointer}
+input[type=checkbox]{appearance:none;width:26px;height:26px;flex:none;border:2px solid var(--dim);border-radius:8px;margin:0;display:grid;place-items:center;background:var(--deep);cursor:pointer}
+input[type=checkbox]:checked{background:var(--pink);border-color:var(--pink)}input[type=checkbox]:checked::after{content:"";width:12px;height:6px;border:solid var(--on);border-width:0 0 3px 3px;transform:rotate(-45deg) translate(1px,-1px)}
+.bar{height:10px;border-radius:9px;background:var(--deep);overflow:hidden}.bar i{display:block;height:100%;background:var(--pink)}
+#next{background:var(--sand);color:#2b2207;border-radius:18px;padding:22px 24px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 20px;align-items:center}
+#next h2{font-size:30px}#next .btn{background:#2b2207;color:var(--sand);border:0}
+#chs{display:flex;gap:8px}#chs button{flex:1 0 auto;text-align:start;padding:10px 16px;display:grid;gap:2px;white-space:nowrap}#chs small{font-size:14px;font-weight:500}
+.two{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:36px;align-items:start}
+.ms{list-style:none;padding:0}.ms li{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:4px 14px;padding:14px 0;border-top:1px solid var(--line)}
+.ms li>div{display:grid;gap:3px}.ms .ok h3{color:var(--dim);text-decoration:line-through}
+.wh{font-size:14px;color:var(--dim)}.flag{color:var(--pink);font-weight:700}.rew{color:var(--sun);font-weight:600}
+.box{background:var(--pan);border-radius:18px;padding:22px}.box h2{font-size:21px;margin-bottom:8px}
+.dec{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}.dec .box{display:grid;gap:12px;align-content:start}.dec dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:14px}.dec dt{font-weight:700;color:var(--sun)}.dec dd{margin:2px 0 0;font-size:15px}
+table{width:100%;border-collapse:collapse}th{text-align:start;font-weight:600;color:var(--dim);font-size:14px;padding:8px 10px 8px 0}td{padding:10px 12px 10px 0;border-top:1px solid var(--line);vertical-align:middle}
+td .code{font-size:22px}
+/* sonlar */
+#calc{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:stretch}
+fieldset{border:0;margin:0 0 16px;padding:0}legend{font-weight:700;padding:0 0 6px}.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{padding:0 13px}
+#out{background:var(--pink);color:var(--on);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:12px}#out h2{font:400 36px/1.05 Shrikhand,Georgia,serif}#out p{max-width:44ch}#out .tip{margin-top:auto;border-top:2px solid #3a071144;padding-top:12px;font-size:15px}
+.tree,.tree ul{list-style:none;margin:0;padding:0}.tree ul{margin-inline-start:15px;border-inline-start:3px solid var(--line);padding-inline-start:0}
+.tree li{position:relative;padding:5px 0 5px 24px}.tree li::before{content:"";position:absolute;left:0;top:27px;width:20px;height:3px;background:var(--line)}.tree>li{padding-left:0}.tree>li::before{display:none}
+.tree li>span{display:inline-block;background:var(--pan);border-radius:10px;padding:8px 14px;font-weight:700}.tree li>span small{display:block;font-weight:400;font-size:14px;color:var(--dim);max-width:62ch}
+.tree .on>span{background:var(--sand);color:#2b2207}.tree .on>span small{color:#5d4c1c}.tree .on::before{background:var(--sand)}.tree .end.on>span{background:var(--pink);color:var(--on)}.tree .end.on>span small{color:var(--on)}
+/* hileler */
+.bars{display:flex;gap:10px;flex-wrap:wrap}.bars>input{flex:1 1 240px;width:auto}
+#how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}#how b{display:block;font-size:19px;color:var(--sun)}
+.ch{display:grid;grid-template-columns:minmax(0,1fr) auto 90px;gap:6px 18px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.keys{display:flex;gap:4px;flex-wrap:wrap}.keys i{width:30px;height:30px;border-radius:7px;background:var(--sand);display:grid;place-items:center}.keys svg{width:16px;height:16px;fill:#2b2207}
+/* liste */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}.it{background:var(--pan);border-radius:14px;padding:16px;display:grid;gap:4px;align-content:start;grid-template-columns:minmax(0,1fr) 26px}.it>:not(h3):not(input){grid-column:1/-1}.it .lnk{padding:0}
+.cnt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}.cnt .bar{grid-column:1/-1;height:7px}.cnt label{font-weight:600}.cnt small{color:var(--dim);font-weight:400;display:block;font-size:14px}.cnt input{width:112px;text-align:end}
+.cols{columns:2 340px;column-gap:40px}.cols>*{break-inside:avoid;padding:9px 0}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}.tips ul,.src{padding-inline-start:20px;display:grid;gap:8px}
+footer{background:var(--deep);padding:28px max(16px,3vw);font-size:14px;color:var(--dim)}footer p{max-width:100ch;margin:auto}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--sand);color:#2b2207;font-weight:700;padding:10px 18px;border-radius:12px;z-index:50}
+@media(max-width:820px){
+ #harita{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}#side{padding:10px 16px;gap:8px;overflow:visible}#side h1,#side .hid{display:none}
+ #cats{display:flex;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}#cats button{flex:none;background:var(--pan);padding-inline-end:12px}#cats small{display:none}
+ #res{position:absolute;z-index:9;left:16px;right:16px;top:64px;background:var(--sea);border-radius:12px;max-height:50vh;overflow:auto;box-shadow:0 10px 30px #0008}
+ .two,#calc,#how{grid-template-columns:minmax(0,1fr)}#top{gap:12px}#top b{font-size:19px}
+ .ch{grid-template-columns:minmax(0,1fr) auto}.ch .keys{grid-column:1/-1;order:3}#next{grid-template-columns:minmax(0,1fr)}
+ .ms li{grid-template-columns:26px minmax(0,1fr)}.ms .lnk{grid-column:2;padding:0}
+}
+@media(max-width:480px){.bars>#cq{flex-basis:100%}.bars>[data-xb]{flex:1}#top b{width:92px;font-size:17px;white-space:normal}#card{left:8px;bottom:8px;width:calc(100% - 16px);max-height:55%}.dec dl{gap:10px}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding:10px 0;border-top:1px solid var(--line)}.stack td{border:0;padding:2px 0}.stack .lnk{padding:0}}
+</style></head><body>
+<header id="top"><b>Vice Map</b><nav aria-label="Sayfalar"></nav></header>
+<main>
+<section id="harita" data-p>
+ <div id="side"><h1>Leonida haritası</h1>
+  <input type="search" id="q" placeholder="Yer, araç, silah, kart ara" aria-label="Haritada ara"><div id="res"></div>
+  <div id="cats"></div>
+  <label class="hid">Görev bölümü<select id="chsel"><option value="0">Bütün bölümler</option><option value="1">Bölüm 1</option><option value="2">Bölüm 2</option><option value="3">Bölüm 3</option><option value="4">Bölüm 4</option><option value="5">Bölüm 5</option></select></label>
+  <div class="row hid"><button class="btn" id="all">Hepsini aç</button><button class="btn" id="none">Temizle</button></div>
+  <label class="chk hid"><input type="checkbox" id="hide">Tamamladıklarımı gizle</label>
+  <label class="chk hid"><input type="checkbox" id="miss">Yalnızca kaçırılabilirler</label>
+  <label class="chk hid"><input type="checkbox" id="names" checked>Yakınlaşınca mekân adlarını göster</label>
+  <p class="dim hid" style="font-size:14px">Kesikli çerçeveli iğnelerin yeri yaklaşıktır. Haritada parantez içindeki adlar gerçek hayattaki karşılıklardır.</p></div>
+ <div id="map" tabindex="0" aria-label="Etkileşimli Leonida haritası, sürükle ve yakınlaştır"><div id="tiles" aria-hidden="true"></div><div id="labs" aria-hidden="true"></div><div id="pins"></div>
+  <div id="zoom"><button class="btn" id="zi" aria-label="Yakınlaştır">+</button><button class="btn" id="zo" aria-label="Uzaklaştır">−</button><button class="btn" id="zf" aria-label="Bütün harita"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button><button class="btn" id="add" aria-label="Kendi iğneni ekle" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm1 11h-2v-3H8V8h3V5h2v3h3v2h-3z"/></svg></button></div>
+  <p id="cr">Harita: YANIS v18 ve <a href="https://map.gtadb.org">GTADB.org</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.tr">CC BY 4.0</a></p><div id="card" hidden></div></div>
+</section>
+<section id="hikaye" data-p class="pg" hidden></section>
+<section id="sonlar" data-p class="pg" hidden></section>
+<section id="hileler" data-p class="pg" hidden></section>
+<section id="sifreler" data-p class="pg" hidden></section>
+<section id="garaj" data-p class="pg" hidden></section>
+<section id="takip" data-p class="pg" hidden></section>
+<section id="ipuclari" data-p class="pg" hidden></section>
+</main>
+<footer hidden><p>Vice Map bağımsız bir oyuncu rehberidir, Rockstar Games ile bağı yoktur. Bilgiler Aralık 2026 rehberlerinden derlendi; kaynakların ayrıştığı yerler işaretli. Harita, oyuncu topluluğunun çizdiği YANIS v18 haritasıdır; konum verisi GTADB.org ve katkıcılarınındır (CC BY 4.0). Harita kırpıldı ve yeniden sıkıştırıldı, konumlar sadeleştirildi.</p></footer>
+<div id="toast" role="status" hidden></div>
+<script>
+{
+// Kategoriler: [ad, renk, simge]
+const CATS={
+ gorev:["Ana görev","#ff5d73","G"],yan:["Yan görev","#ffb03b","Y"],kasa:["Kasa ve şifre","#ffe27a","K"],
+ kart:["Koleksiyon kartı","#b9a5ff","♦"],arac:["Özel araç","#5fd0ff","A"],silah:["Özel silah","#ff8f5a","S"],
+ garaj:["Garaj","#9fd4c0","P"],banka:["Banka soygunu","#8fe388","$"],magaza:["Silahçı ve alıcı","#f0f0e4","M"],
+ sir:["Sır ve keşif","#ff9ad5","?"],benim:["Kendi iğnem","#ffffff","★"]};
+const PLACES=[["Watson Bay",-4733,-3392,0],["Waning Sands",58,3643,0],["Vice City",-673,-391,0],["Vice Beach",1354,889,0],["Southwind",-6383,-6486,0],["Port Gellhorn",-6501,3968,0],["Millport",-895,6640,0],["Key Lento",-2609,-6326,0],["Hamlet",-2743,-3297,0],["Grayson",-5533,6902,0],["Capri",-7168,171,0],["Buckskin",-4002,706,0],["Belville",-1268,2718,0],["Ambrosia",-2896,3852,0],["Stiltside",-134,-3220,1],["Piedmont",-2924,7442,1],["Moreau Point",-3561,7997,1],["Buck Creek",-3239,8025,1],["Bonanza",-3903,8676,1],["Waxman Island",498,288,1],["Washington Beach",1463,2204,1],["Vinewood Beach",526,4228,1],["Tequesta Retreat",-146,-1062,1],["Tequesta",-832,-1141,1],["Stockyard",-350,1872,1],["Starfish Island",773,512,1],["Southside",-1831,-2147,1],["Salton",-1741,16,1],["Sabal Palms",-431,4609,1],["Rockridge",-1364,904,1],["Rialto Islands",527,1209,1],["Port Vice City",723,-525,1],["Peacock Bay",-1105,-2146,1],["Ocean Beach",1780,313,1],["Mount Hailes",-1068,5476,1],["Little Cuba",-1197,94,1],["Leaf Links",567,2497,1],["La Perle",-868,1649,1],["Gloriana Key",756,-1618,1],["Downtown",-515,-47,1],["Decor District",-150,2235,1],["Dalton Island",1849,-1366,1],["Crosstown",-725,1036,1],["Catalan Key",-235,-2118,1],["Bayside",-96,1399,1],["Balsero",-2276,944,1],["Zephyr Islands",-6995,6180,1],["Wild Hog Point",-7625,3198,1],["West Vice-Dale County",-4075,33,1],["West Gellhorn",-6911,1917,1],["Vice City International Airport",-2569,-769,1],["Tortoise Head",-1553,-3338,1],["Tallaloko",-1895,7275,1],["South Leonard County",-1966,2068,1],["South Kelly County",-5674,726,1],["South Grayson",-5744,6135,1],["South Gellhorn",-5221,2100,1],["Shoeless Keys",-2846,-5216,1],["Sharktooth Island",154,5284,1],["Sandbars",-9013,2933,1],["Saint Attaway Islands",-3189,8642,1],["Riquezas Keys",-8058,-5971,1],["Richard Barebone State Park",-227,5748,1],["Permit Keys",-5808,-6281,1],["Pelican Valley",-3824,-4284,1],["North Leonard County",-2161,5835,1],["North Kelly Vineyards",-3726,5359,1],["North Grayson",-4916,7012,1],["North Gellhorn",-5621,3706,1],["North Belville",-1307,3693,1],["Moreau",-3556,7817,1],["Millport Forest",-1734,6637,1],["Maroon Key",-4530,-6770,1],["Manifest Canyon",-5472,5250,1],["Little Hardin Island",464,5949,1],["Hyde Island",-2334,9025,1],["Goose Key",-6954,-6656,1],["Frogswater",-4178,4222,1],["Frampton Islands",-1542,8324,1],["Featherstone Islands",-5329,8314,1],["Emerald Springs",-3936,2612,1],["East Moreau",-1484,7675,1],["East Capri",-6016,-52,1],["East Belville",-251,2808,1],["Draper Island",-7772,4754,1],["Crude Islands",-8490,2232,1],["Corsair Key",-844,-3911,1],["Buckskin Swamp",-3775,1380,1],["Breakwater Quarry",-4542,-1167,1],["Bobcat Key",-6383,-1895,1],["Bluegrass",-2645,-2135,1],["Big Pine",-5062,-2046,1],["Belpoint",-8396,181,1],["Abismo Key",-4296,-7458,1],["Mount Kalaga National Park",-3572,6615,0],["Leonida Keys",-4733,-6180,0],["Grassrivers",-4422,-3315,0],["Leonida Bay",-5872,-4802,2],["Lake Leonida",-1984,4825,2],["Washington Island",1408,2150,1],["Vespucci Island",543,1257,1],["Tisha-Wocka",-2802,965,1],["Salton Memorial Island",797,939,1],["Penmarch Isle",1055,1966,1],["Peacock Estates",-1129,-2601,1],["Oldby Island",1562,1719,1],["Flamingo Island",1082,3076,1],["Catalan Island",216,1198,1],["Casanova Island",844,1341,1],["Atlantic Island",822,2958,1]];
+
+// Görev: [ad, kim, x, y, yer, ne oluyor, ödül, not]  kim: J Jason, L Lucia, JL ikisi
+const CH=[
+{n:1,t:"Just Like Paradise",tr:"Cennet gibi",base:"Key Lento, Jason'ın evi",sum:"Lucia hapisten çıkar, Jason Key Lento'da Brian'ın işlerini yapar. İkilinin düzeni, yanlış bir teslimatla dağılır.",
+ pnr:"Tourist Trap",must:["Nakdini harca ya da Family Savings'e en az 5.000 $ yatır. Cüzdan, vadesiz hesap ve Jason'ın zulası bölüm sonunda silinir.","Jason'ın evindeki 5 dergiyi oku.","Don Gone sırasında arabayı yok etmeden önce bagajdaki H&L .38 tabancayı al.","Coming Home hazırlığında evdeki 4 tamiratı bitir, ilişkiye katkısı var.","Shirley'nin ayak işlerini yap: yalnızca bu bölümde açık."],
+ m:[["Prologue","L",-2695,-2965,"Hamlet Cezaevi","Lucia'nın cezaevindeki görüşmesiyle açılış.","",""],
+["Gone Fishing","J",-2582,-5782,"Key Lento","Cal ile tekneyle uçağı takip et, atılan paketleri topla; iş Kingfisher çetesiyle çatışmaya döner.","Jason'ın evi",""],
+["Gear Up","J",-2420,-5380,"Ammu-Nation, Key Lento","Silahçıya uğra. İlk paranla pompalı (Moreland 850, 350 $) alman önerilir.","","Lab Fees, Just a Scratch ve Unwanted Attention ile sırası serbest."],
+["Just a Scratch","J",-2560,-5560,"Key Lento tamircisi","Hasarlı arabayı tamire götür.","",""],
+["Lab Fees","J",-2700,-6150,"Hediyelik eşya dükkânı, Key Lento","Brian'ın kirasını topla, dükkânın arka tarafındaki işi ortaya çıkar.","600 $ (sonradan)",""],
+["Unwanted Attention","J",-2230,-5060,"Kuzey Key Lento sahili","Cal ile Hamlet'e gidip Brian'ın parasını geri al.","Polis telsizi",""],
+["Pipework","J",-2480,-6050,"Mandy'nin evi, Key Lento","Kira toplamaya git, tesisatçılık yap.","","Önceki dört görev bitince açılır."],
+["Hey Arnold!","J",-2741,-6413,"Crastenburg Oteli havuz barı","Brian ve Cal ile ortadan kaybolan aracı Arnold'u bul.","","KARAR: Arnold'u öldür ya da bırak."],
+["Island Dreams","J",-2006,-5710,"Island Dreams dükkânı, Key Lento","Kenton için batığa dal. Hazine dalışları bununla açılır.","400 $",""],
+["Feng Shui","J",-2351,-5529,"Jason'ın evi","Cal ile evde sakin bir gece.","",""],
+["Coming Home","J",-2695,-2965,"Hamlet Cezaevi","Evi hazırla, Lucia'yı karşıla.","İlişki artışı","Lucia aramazsa evde uyuyarak zamanı ilerlet."],
+["Buck Me","J",-2520,-5900,"Key Lento","Banka uygulamasını kur.","BuckMe hesabı",""],
+["Clean Up After Donnie","J",-3150,-3900,"Hamlet güneybatı bataklığı","Donnie'nin kayıp paketinin izini sür.","600 $",""],
+["Down to Earth","J",-2582,-5782,"Brian'ın marinası","Lucia'yla denizde ve havada geçen bir iş.","",""],
+["Clear Skies","J",-6350,-6400,"Southwind deniz uçağı","Donnie ile bataklığa uçuş.","","Öğleden sonra başlar."],
+["Day Release","L",-2259,-5270,"The Rusty Anchor","Mattia ve Kat ile bir gün. El ele tutuş, jet skiye birlikte bin: ilişki artar.","İlişki artışı",""],
+["Swamped","J",-2582,-5782,"Brian'ın marinası","Brian ile Kingfisher'larla görüş.","","KARAR: Brian'ın emekliliğini Lucia'ya söyle ya da sakla."],
+["Don Gone","J",-2650,-5650,"Karavan, Key Lento","Swamped'ın ardından ortalığı temizle.","H&L .38","KAÇIRMA: tabanca arabanın bagajında, arabayı yok etmeden al."],
+["Recalibration","J",-2351,-5529,"Jason'ın evi","Cal'a uğra, balık tut, mangal yap.","",""],
+["Tourist Trap","JL",-2900,-6700,"Key Lento'nun güney ucu","Mattia'nın teklifi ve bir çanta. Bölüm finali başlar.","","GERİ DÖNÜŞ YOK: önce elle kayıt al."],
+["Home Sweet Home","L",-2351,-5529,"Jason'ın evi","Lucia eve tek başına girer, sonra kaçar.","",""],
+["Discharge Time","JL",-2650,-3100,"Hamlet","Uzun çatışma ve son kovalamaca.","","Bölüm 2'ye kesintisiz geçer."]]},
+{n:2,t:"Paradise Lost",tr:"Kayıp cennet",base:"Starlet Motel, Kelly County",sum:"İkili kuzeybatıya kaçar. Jason yaralıdır, bir süre yalnız Lucia'yla oynarsın. Hedef: Vice City'ye taşınacak parayı toplamak.",
+ pnr:"Checking Out",must:["Starlet Motel'deki 2 dergiyi (resepsiyon ve kafeterya tezgâhı) ve 2 koleksiyon kartını al.","Ambulance Chaser'ı işaret çıkar çıkmaz yap; gecikirsen polis ambulansı bulabilir.","Checking Out için elinde en az 15.000 $ olmalı.","Moses'ın araba siparişlerini bitir, bölümün en düzenli geliri."],
+ m:[["What's in the Bag?","L",-5366,3480,"Starlet Motel","Heykeli çevir, altındaki notu ve sabit diski incele.","","Kendiliğinden başlar."],
+["Ambulance Chaser","L",-5280,3560,"Starlet Motel","Kaçışta kullanılan ambulansı ortadan kaldır.","","Hemen yap."],
+["Just Moved In","L",-5366,3480,"Starlet Motel","Jason için malzeme topla, motel kirasını hallet.","İlişki artışı","Bütün eşyaları topla."],
+["Girls' Trip","L",-6373,3577,"Delights, Port Gellhorn","Vicki ile ağrı kesici ara, Dunk ile tanış.","50 $ iade",""],
+["Moses","L",-6330,3950,"Moses'ın garajı, Port Gellhorn","Takipsiz bir araç götür, tamirciyle anlaş.","Slim Jim, araç tescili",""],
+["Daily Driver","L",-6405,4354,"Gellhorn Ave, Port Gellhorn","Moses için beyaz Crawler'ı çal.","1.250 $ + 500 $",""],
+["Slam Dunk","L",-6435,3690,"Dunk'ın karavanı","Dunk'ın ağrı kesici planı.","","İki telefon bekle. Uçak pistindeki cesedi ara: yaklaşık 1.000 $."],
+["Breakfast Run","JL",-5366,3480,"Starlet Motel","Jason ayağa kalkar, kahvaltıya çıkılır.","İki kişisel araç",""],
+["Coffee Break","JL",-5200,3450,"Kelly County","Yeni plan: Vice City. Karakter değiştirme serbest kalır.","Serbest geçiş",""],
+["Afternoon Delight","JL",-6373,3577,"Delights, Port Gellhorn","Vicki patronunu soymak ister.","10.000 $ (yardım edersen)","KARAR: Vicki'ye yardım et ya da etme."],
+["Thrillbillies","JL",-3857,4975,"Thrillbilly Mud Club","Motokroscu Billy ile tanış.","Billy hattı","İsteğe bağlı sayılabilir."],
+["Twist Wrist, Smash, Grab","JL",-6450,3900,"Port Gellhorn","Billy'nin ekibiyle zırhlı araç soy.","Nakit pay","İsteğe bağlı sayılabilir."],
+["Checking Out","JL",-5366,3480,"Starlet Motel","Motelden ayrıl, Vice City'ye taşın.","","GERİ DÖNÜŞ YOK: motel eşyalarını önce topla."]]},
+{n:3,t:"Vice City'ye varış",tr:"Kartel soygununa hazırlık",base:"Bayside dairesi",sum:"Dre'Quan ve Boobie Ike kapıyı açar, Raul'un ekibi büyük işi getirir: Sinfrontera National Bank. Bölüm, bu soygunun hazırlığıdır.",
+ pnr:"The Cartel Heist",must:["Vanessa'nın pembe Growler'ını al: La Perle garajı, şifre 92665. Kaynaklar bölüm sonunda kaybolabileceğini söylüyor.","Bayside dairesindeki 2 dergiyi oku (biri küvetin yanında).","The Missing Link'te Monty'yi bayılttıktan sonra odaya dönüp tabancasını al.","Dubious Provenance'ın 2. ve 3. kısımları süreli, erteleme.","Yago'nun yarışlarından biri süreli."],
+ m:[["Welcome to Vice City","JL",-684,1223,"Jack of Hearts, Crosstown","Dre'Quan ve patronu Boobie Ike ile tanış.","Bayside dairesi","Kendiliğinden başlar."],
+["Dealer's Choice","J",-684,1223,"Jack of Hearts, Crosstown","Boobie için bir teslimat.","1.500 $'a kadar","KARAR: Cut ya da Pure. Yalnızca o görevin primini değiştirir."],
+["Meet the Heders","JL",-321,1118,"Bayside dairesi","Yatak odasındaki kıyafetleri giy, Brian ve Lori ile çatı restoranında buluş.","Yeni kilit açma aleti",""],
+["Dubious Provenance","JL",-6826,187,"Antikacı, Capri","Heykelin değerini öğren.","2.500 $ ve araç","KAÇIRMA: üç kısım, sonrakiler süreli."],
+["Mami Knows Best","L",-1244,-1764,"Peacock Bay","Lucia annesi Mia ile buluşur.","",""],
+["South Leonida Real Estate","L",-2658,-3274,"Hamlet","Mia'nın işi Lucia'yı M7 çetesiyle karşılaştırır.","2.000 $ (geç gelir)",""],
+["Tyrone","J",-1000,1330,"La Perle","Tyrone ile tanış, laboratuvar işleri açılır.","","Bazı listelerde yan görev."],
+["Here, Kitty Kitty","J",-1000,1330,"La Perle","Kayıp malı ve Charles'ı bul.","Tyrone alıcı olur","İz için 20 $ öde ya da kendin ara."],
+["Kitty Litter Labs","J",-900,1560,"La Perle ve çevresi","Tyrone'un gösterdiği laboratuvarları yok et.","Laboratuvar başı 2.000-2.500 $","Yan görev. Hikâyeden sonra da yapılabilir."],
+["Car Service","L",-339,1801,"Vice City","Raul için araba çal.","3.000 $","Gizli numaradan mesaj bekle."],
+["Top Billing","JL",-684,1223,"Jack of Hearts, Crosstown","Dre'Quan'ın sanatçılarının konser gecesi.","",""],
+["Boobie Time","J",-684,1223,"Crosstown","Boobie'yi gezdir, tahsilat yap.","Yasmani alıcı olur",""],
+["First Impressions","JL",24,1201,"Redwood Suites garajı","Raul'la ilk buluşma bir polis kovalamacasına döner.","3.000 $",""],
+["Crosstown Traffic","JL",-300,1700,"Courtyard Bar, Stockyard","Tekne konvoyundan sevkiyat kap. Jason için başlangıç La Perle iskelesi.","3.000 $",""],
+["Credit Check","JL",-339,1850,"Stockyard planlama odası","Raul'un ekibi: Felipe, Karim, Andrea.","6.000 $, yeni soygunlar",""],
+["Steal the Zorrusso for Randy","JL",1971,111,"Hathaway Apartments, Ocean Beach","Otoparktan Zorrusso çal. Hasarsız teslim ek prim getirir.","21.250 $ + 10.000 $","Bazı kaynaklarda adı Clonin' Keys, Makin' Gs."],
+["Sinfrontera National Bank","JL",-938,-1089,"Tequesta","Bankayı içeriden keşfet.","",""],
+["Security Expert","JL",-600,-300,"Vice City","Nicole'ü korumalarından kaçır.","","Bir önceki biter bitmez başlar."],
+["Caught Slipping","JL",-600,300,"Vice City","Kaynaklar sırasında anlaşamıyor; bazı listelerde yer almıyor.","","Sırası belirsiz."],
+["Ride or Die","J",-684,1223,"Vice City","Dre'Quan ile DWNPLY'a karşılık.","",""],
+["Company Property","JL",-817,4360,"Sundown Private Airfield","Brian'la patlayıcı al, baskından sağ çık.","Finale etkisi var",""],
+["The Missing Link","L",-339,1801,"Vice City","Andrea ile Monty'nin peşine düş.","Monty'nin tabancası","KAÇIRMA: tabanca yalnız bu görevde."],
+["Safe Word","JL",-1167,-2586,"Peacock Estates","Nicole'ün çalışması için kasa çal.","1.500 $ ve tabanca","Sondaki mini oyunu tamamla."],
+["Cooties","L",-684,1223,"Vice City","Dre'Quan ve grubun klip çekimi.","Özel yakın dövüş silahı",""],
+["Bricked Up","JL",-1325,639,"Venture Apartments, Rockridge","Boobie'nin malını al, baskından kaç.","3.500 $","Ödeme için isteğe bağlı paketi mutlaka al."],
+["Hidden Charges","JL",-339,1850,"Stockyard planlama odası","Üç kuleye patlayıcı yerleştir.","Soygunda ek süre","İşi iki karaktere böl: hem hızlı, hem ilişki artar."],
+["The Cartel Heist","JL",-339,1850,"Stockyard planlama odası","Bütün hazırlığın sonucu.","Büyük pay","GERİ DÖNÜŞ YOK: Bayside'ı önce temizle."]]},
+{n:4,t:"Vice City, Baby",tr:"Zirveye tırmanış",base:"Y Hotel, Oda 701",sum:"Para gelir, otel süiti gelir. İki hat birlikte yürür: Lucia vücutçu çetesinin içine sızar, Jason havalimanını ve gece hayatını çözer.",
+ pnr:"Sunset",must:["VCIA Takedown sırasında Francisco'nun LMG-6'sını al, sonra alınamaz.","Headliners'daki tekil tabancayı al.","Shitzu Squalo teknesi (Ultimate Edition) yalnızca bu bölümde.","Making Gainz sonrası görevler karaktere göre ayrılır, sırası serbesttir."],
+ m:[["Ocean Beach","JL",1893,1597,"Y Hotel, Washington Beach","Süite yerleş, balkona iki kadeh götür.","Yeni üs",""],
+["Another Life","L",1893,1597,"Y Hotel","Lucia'nın geçmişine kısa bir dönüş.","Hesap yükseltmesi",""],
+["Company Cars","JL",-562,1467,"Status Auto Imports","İki bedava aracı teslim al.","2 araç","Önce kısa Pool Day sahnesi."],
+["Lawyer Up","JL",-649,-132,"Downtown","Avukat Abe Gonzalez ile anlaş.","",""],
+["Party Hard","JL",-2148,-595,"Vice City Havalimanı","Bir televizyon yıldızının güvenliğini sağla.","",""],
+["Heavy Lifting","JL",-624,718,"Depo, Crosstown","Diski Raul'a götür, rakip ekibi izle.","","Takipte fazla yaklaşma."],
+["Photo/Shoot","JL",-938,-1089,"Tequesta","Helikopterli tanıtım çekimi kurtarma operasyonuna döner.","6.000 $ ve iki W-10",""],
+["Making Gainz","L",1412,1766,"Ajax Gym (başlangıç: Stockyard)","Kordell'in ekibine sızmaya başla.","",""],
+["Watch It","J",1536,2086,"Caliber Watches, Washington Island","Sahte saat meselesi, sonra VYB kulübünün sahibi.","Kıyafet",""],
+["Cash Injections","L",1900,900,"Açık hava spor alanı, Ocean Beach","Nate'in anlaşmasına eşlik et.","Kalıcı özellik artışı",""],
+["Amateur Hour","L",1412,1766,"Ajax Gym","Francisco'nun alacağını tahsil et.","1.000 $",""],
+["Dirty Work","JL",-339,1850,"Stockyard","Raina hakkında fotoğraf topla.","",""],
+["Too Much Baggage","J",-2148,-595,"Vice City Havalimanı","Bagaj görevlisi olarak içeri gir.","",""],
+["Adventures in Babysitting","J",782,508,"Starfish Island","Andrés'in gece turunda korumalık.","",""],
+["Fresh Evidence","J",-650,1000,"Crosstown","Starfish Island'daki malikâneye gizlice gir.","10.000 $",""],
+["Power Play","JL",-1413,-549,"Salton","Lucia zırhlı araçta, Jason çetenin üssünde.","40.000 $",""],
+["Child's Play","JL",-649,-132,"Downtown","Andrés'in oğlunu kurtar.","30.000 $",""],
+["Headliners","JL",1840,1934,"VYB, Washington Beach","Konser gecesini yönet; seçimlerin ödülü belirler.","50.000 $'a kadar","KAÇIRMA: tekil tabanca yalnız burada."],
+["Close Surveillance","J",1735,754,"Otopark çatısı, Ocean Beach","Dronla iz sür, 6 kamera yerleştir.","",""],
+["Delivery Method","J",-339,1850,"Stockyard","Kurye kılığında havalimanı ofisine gir.","",""],
+["Team Building","L",1412,1766,"Washington Beach","Kafes dövüşüyle ekip kur.","",""],
+["Fully Catered","JL",-2148,-595,"Vice City Havalimanı","İkram kamyonunu sessizce al.","",""],
+["VCIA Takedown","JL",-339,1850,"Stockyard","Havalimanı kasası soygunu.","Büyük pay","KAÇIRMA: Francisco'nun LMG-6'sı."],
+["Sunset","JL",1360,-108,"Vice Beach Marina","Raul'un teknesine git.","","GERİ DÖNÜŞ YOK: Bölüm 5'e kesintisiz akar."],
+["Starting From Zero","JL",-649,-132,"Vice City","Hesaplar donmuşken diski ve heykeli geri al.","","Aranma seviyesini düşüremezsin."]]},
+{n:5,t:"Top of the World, Ma",tr:"Final",base:"Giorgio'nun çatı katı, Tequesta Retreat",sum:"Affedilme sözüne karşılık son operasyon. Buradaki hazırlığın hangi sonu göreceğini belirler.",
+ pnr:"Protective Custody",must:["Protective Custody'den önce Family Savings bakiyeni tamamla: 2.000.000 $ eşiği.","İlişkiyi 4/4 Hot Together'a çıkar.","Abe'nin 150.000 $ ücretini BuckMe'den öde, final onunla açılır.","Yeni bir yuvaya elle kayıt al. Diğer sonları buradan denersin."],
+ m:[["Bird in the Hand","JL",-7050,-6870,"Mile Zero Air Station","Üssü havadan keşfet, gece içeri sız.","",""],
+["Taking Liberties","JL",47,-1076,"Tequesta Retreat","Giorgio'nun teklifi. Neredeyse tamamı sahne.","",""],
+["VC Baby","JL",47,-1076,"Tequesta Retreat","Kat'in doğumu başlar.","","KARAR: Mattia'ya yardım et ya da etme. Ödülü yok."],
+["Doggie Bag","L",47,-1076,"Tequesta Retreat","Sahil güvenliğin narkotik köpeği Rocco'yu kaçır.","","Öldürmeden ilerle."],
+["Operation Savage Glory","JL",47,-1076,"Tequesta Retreat","Kargo gemisi ve sahil güvenlik baskını.","50.000 $, yeni üs","Bitene kadar serbest dolaşım kapalı."],
+["Protective Custody","JL",-649,-132,"Abe'nin ofisi","Finale giden çatışma.","","KARAR: Méndez'i vur ya da anlaşmayı bekle. GERİ DÖNÜŞ YOK."],
+["The End of the Road","JL",-2100,-4700,"Giorgio'nun çatı katı, sonra Keys köprüsü","Son saldırı ve son seçim.","%100 listesi açılır","KARAR: sonu belirler."]]}];
+
+// Kararlar
+const CHOICES=[
+["Hey Arnold!","Bölüm 1","Arnold'u bırak","Profil ölçülü kalır. Kaynakların çoğuna göre Bölüm 4'te Brian'dan 10.000 $ gelir.","Arnold'u öldür","Profil Hardened'a kayar. Ek ödül yok."],
+["Swamped","Bölüm 1","Lucia'ya anlat","İlişki o anda artar.","Sakla","Cal sonradan ağzından kaçırır, ilişki düşer."],
+["Afternoon Delight","Bölüm 2","Vicki'ye yardım et","Ertesi gün BuckMe'ye 10.000 $.","Yardım etme","Ödül yok, hikâye aynı sürer."],
+["Dealer's Choice","Bölüm 3","Pure","Görevin primi ve ödemesi değişir.","Cut","Uzun vadeli hikâye etkisi yok."],
+["Hidden Charges","Bölüm 3","İşi ikiye böl","Hızlı biter, ilişki artar.","Tek kişiyle yap","Aynı süre ödülü, ilişki artışı yok."],
+["VC Baby","Bölüm 5","Mattia'ya yardım et","Süreli sürüşlü tam görev.","Reddet","Görev atlanır, ödül farkı yok."],
+["Protective Custody","Bölüm 5","Méndez'i vur","Köprü ya da kule sonları.","Yaklaşık bir dakika bekle, anlaş","Bataklık ya da kule sonları."],
+["The End of the Road","Bölüm 5","Swim for It, ardından Exit","En iyi son dahil hayatta kalma yolları.","No Surrender","İkisi de köprüde ölür."]];
+
+// Sonlar: kod, ad, yol, özet, güven (2 iki kaynak, 1 tek kaynak, 0 çelişkili)
+const ENDS={
+A:["Teslim yok","Köprü","Barikata sürerler, ikisi de vurulur.",2],
+B:["Teslim yok, miras kalır","Köprü","İkisi de ölür. Abe birikimi Lucia'nın teyzesine ulaştırır, aile taşınır.",2],
+C:["Demir parmaklık","Köprü","Lucia kurtulur ve anlaşmayı alır, Jason hapse girer. Lucia oğluyla ziyarete gelir.",2],
+D:["Son an","Köprü","Jason elinde silahla çıkar, polis ikisini de vurur.",2],
+E:["Son an, miras kalır","Köprü","İkisi de ölür, birikim aileye ulaşır.",1],
+F:["İki yıl sonra","Köprü","Jason hapse girer, birikim sayesinde iki yıl sonra çıkar ve aile birleşir. En iyi son kabul ediliyor.",2],
+G:["Yerde kal","Kule","Jason vurulur, Lucia anlaşmayı imzalar.",0],
+H:["Jason'ı savun","Kule","Lucia karşılık verir, ikisi de ölür.",0],
+I:["Boş koltuk","Kule","Jason ölür, Lucia oğlu olmadan uzaklaşır.",1],
+J:["Kaçak","Kule","Jason özgür ama kaçaktır, yanında Rocco. Lucia sade bir hayata başlar.",2],
+K:["Uzaktan bakan","Kule","Ayrılırlar. Birikim Lucia'ya gider, Jason uzaktan göz kulak olur.",1],
+L:["Méndez'in sözü","Bataklık","Méndez anlaşmaya uymaz, ikisini bataklıkta öldürür.",2]};
+
+// Hileler: [grup,[ad, etki, açma şartı, kod]]
+const CHEATS=[["Oyuncu",[
+["250.000 $","Cebine para ekler","Hikâyeyi bitir (bir kaynak: 250.000 $'lık çalıntı mal sat)","URDLULDR"],
+["Sınırsız Focus","Focus hiç bitmez","Hikâyeyi bitir","DUUDUDUDUR"],
+["Zırh","Çelik yelek verir","100 antrenman","DULUUUUUDD"],
+["Düşme hasarı yok","Yüksekten düşünce ölmezsin","12 metreden düşüp 20 kez hayatta kal","DUUUUUUUD"],
+["Paraşüt","Paraşüt verir","90 metre üstünden 50 atlayış","RULURULUR"],
+["Araç tamiri","Bindiğin aracı onarır","Üç pistte toplam 10 birincilik","RDDRDRRD"],
+["Sınırsız nitro","Nitro ve yakıt bitmez","50 atlama rampası","RDDRDRRL"],
+["Sarhoş","İkili sarhoş olur","İçkiye 2.500 $ harca","ULRUULRULR"],
+["Heat seviyesini artır","Haritada heat yükselir","3 yıldızdan 25 kez kurtul","LDRDUDU"],
+["Aranma seviyesini artır","Yıldız ekler","3 yıldızdan 50 kez kurtul","LDRDURU"]]],
+["Silah ve çatışma",[
+["Mermileri doldur","Bütün cephane dolar","Poligonda 25 bronz (bir kaynak 20 diyor)","DURDLLUUDL"],
+["Sınırsız mermi","Cephane bitmez","Poligonda 25 gümüş","DURDLLUDDD"],
+["Şarjör değiştirme yok","Cephane bitmez, şarjör gerekmez","Poligonda 25 altın","DURDLLUDDU"],
+["Bütün patlayıcılar","Patlayıcı silah seti","100 el bombası at","RULURULUL"],
+["Yakıcı mermi","Mermiler ateş çıkarır","100 düşmanı ateşle yak","DURDLDURDD"],
+["Patlayan şişeler","Şişeler patlar","100 molotof at","DULLRDDUL"],
+["Patlayıcı pompalı","Patlayan mermili pompalı verir","100 düşmana patlayıcı hasarı","DURDLDURDL"],
+["Hauners H-AT","Roketatar verir","100 araç patlat","RULURULUU"],
+["Fırlatan vuruş","Mermi ve yumruk savurur","Hikâyeyi bitir","DULLRDDUD"],
+["Patlayan toplar","Spor topları patlar","20 düşmana patlayıcı hasarı","DULLRDDUR"],
+["Fırlatan araç","Çarptığın kişi savrulur","Araçla 25 düşman öldür","DULLRDLUD"]]],
+["Zaman ve hava",[
+["Zamanı ileri al","Saati ilerletir","10 koleksiyon saati bul","DRUDRUU"],
+["Saati durdur","Günün saatini dondurur","20 koleksiyon saati bul","DRUDRUL"],
+["Havayı değiştir","Sıradaki havaya geçer","Hikâyeyi bitir (iki kaynak: bütün haritayı aç)","DRUDRUR"]]],
+["Araç çağır",[
+["Truffade Thrax","Oyunun en hızlı arabası","Bütün alışveriş görevleri","LURDLRUU"],
+["Progen Emerus","Süper spor","Bütün araç görevleri","LURDLRUR"],
+["Bravado Banshee","Spor","Bütün çatışma görevleri","LURDLRUL"],
+["'65 Vapid Dominator","Klasik kaslı araba","Bütün fitness görevleri","LURDLRLR"],
+["Maibatsu Boomazoom","Spor","5 alışveriş görevi","LURDLLUL"],
+["Speeder 700 GT","Spor","5 çatışma görevi","LURDLDUU"],
+["Nagasaki Carbon RS","Motosiklet","Bütün keşif görevleri","LURDLLUU"],
+["Maibatsu Sanchez","Arazi motoru","5 suç görevi","LURDLLRU"],
+["Western Zombie Bobber","Chopper","Bütün suç görevleri","LURDLLUD"],
+["Tuff BMX","Bisiklet","5 fitness görevi","LURDLLUR"],
+["Hauners Rhino","Tank","Bütün hayatta kalma görevleri","LURDLRLU"],
+["Hauners P-996 Lazer","Savaş uçağı","Bütün görevler (challenge)","LURDLUUD"],
+["Lapwing Mallard","Uçak","5 araç görevi","LURDLUUU"],
+["Nagasaki Sea Sparrow","Deniz helikopteri","5 keşif görevi","LURDLUUR"],
+["Airboat 09","Bataklık teknesi","5 hayatta kalma görevi","LURDLDUR"],
+["Şişme flamingo","Deniz oyuncağı","50 kokain flamingosu kır","LURDLDUD"],
+["Interstate Ambulans","Ambulans","İlerleme menüsünde keşfet","LURDLRRR"],
+["MTL Pumper","İtfaiye","İlerleme menüsünde keşfet","LURDLRRU"],
+["HVY Bulldozer","Dozer","İlerleme menüsünde keşfet","LURDLRRD"],
+["Vapid Stanier taksi","Taksi","5 spor görevi","LURDLRRL"],
+["Brimstone Golfer","Golf arabası","Bütün spor görevleri","LURDLRUD"]]],
+["Ekran filtresi",[
+["Golden Hour","Altın ışık, geniş ekran","4 saat el ele tutuş","DDURRULLUU"],
+["Powdered Sugar","Beyaz, parıltılı dünya","Bütün uzay çöplerini tara","DDURRULLUR"],
+["Pinhole","İğne deliği kamera","Partnerinle 25 çete üssü","DDURRULLUD"],
+["Neon Jungle","Neon vurgular","16 Girlypop aracını bul","DDURRULLUL"],
+["Yesteryear","Siyah beyaz tüplü ekran","Ridgway'i keşfet","DDURRULLRU"],
+["Cataclysm","Puslu duman","Martha'nın Vamos'unu keşfet","DDURRULLRR"],
+["Videotape","Video kaset","Partnerinle 50 etkinlik","DDURRULLRD"],
+["Dark Mirror","Ters ve karanlık dünya","Araç satışından 500.000 $","DDURRULLRL"],
+["Migraine","Bulanık görüş","6 yıldızla 6 dakika dayan","DDURRULLDU"],
+["Dollhouse","Canlı renk, dar ekran","Partnerinle 8 saat","DDURRULLDR"],
+["Bubblegum","Mor ve sarı dünya","24 Flamingos kartının hepsi","DDURRULLDD"],
+["Fast Forward","Hızlı bulutlar","50 meditasyon","DDURRULLDL"],
+["Fisheye","Balık gözü","100 balık tut","DDURRULLLU"],
+["Faded Glory","Renkli tüplü ekran","Partnerinle 50 dükkân soy","DDURRULLLR"],
+["Pixel Art","Pikselli görüntü","Koleksiyon satışından 250.000 $","DDURRULLLD"],
+["Hellscape","Kızıl dünya","100 polis aracı çal","DDURRULLLL"]]]];
+
+// Şifreler: [ad, bölge, şifre, tür, ipucu, içerik, x, y, güven, yaklaşık]
+const SAFES=[
+["Kingpin Bowling","Port Gellhorn","0300","Kasa","Kuzeydoğu ofisi. Şifre Brooks Boatworks'teki duvar haritasında.","Çete ganimeti",-6387,3218,2],
+["Brooks Boatworks","Port Gellhorn","6823","Kasa","Duvar haritası üç çete kasasının şifresini birden verir.","Çete ganimeti",-6560,4335,2],
+["La Cascara Motel","Port Gellhorn","6969","Kasa","Brooks Boatworks duvar haritası. Üst katta Scrapper VF5C de var.","Çete ganimeti",-6870,3962,2],
+["Janjak's Garage","La Perle","4444","Kasa","Ofisteki buzdolabının üstündeki not. Kasa yan odada.","",-1262,1198,2],
+["Marbelle Hotel","Crosstown","955214","Kasa","Çatıdaki eski not. Kasa giriş katında.","",-648,665,2],
+["Black Eagle, ofis kapısı","Balsero","789987","Kapı","Silahçının arkasındaki depo.","",-2595,1357,2],
+["Black Eagle, ofis kasası","Balsero","031462","Kasa","Şifreli kapının arkasındaki ofis.","",-2560,1330,2],
+["Nova Auto Junkyard (M7)","Hamlet","7777","Kasa","Kasanın karşısındaki duvarda yazıyor.","Nakit, KZ-59 ve araç",-2483,-3407,2],
+["Watson Bay güvenli evi","Watson Bay","1819","Kasa","Mutfak mikrodalgasının altında. Şifre mutfak bilgisayarındaki e-postanın son satırı.","",-4900,-3150,2,1],
+["Saber Shipping Yard","Little Cuba","8046","Kasa","Şifre Balsero tesisindeki duvar haritasında.","",-1330,330,2,1],
+["Saber Shipping tesisi","Balsero","1122","Kasa","Ofis kasası. Bir kaynak 1965 diyor.","",-2180,560,1,1],
+["Sunrise RV Park","Mariana County","6769","Kasa","İskeledeki bina.","",-3495,-4487,2],
+["Thirsty Wolf","Belville'in batısı","1982","Kasa","Çetenin siyah bayrağındaki kuruluş yılı.","Ride Free H&L .38, bahçede Avarus motosikleti",-2025,3904,2],
+["Farm Fix laboratuvarı","Belville'in kuzeyi","2121","Kasa","Laboratuvardaki not.","",-1500,3080,2,1],
+["Palmer Fishing Warehouse","Watson Bay","1886","Kasa","Alt kattaki bilgisayarda not. Olmazsa 1887 dene.","La Polilla Negra tüfeği",-5358,-3135,2],
+["Yengeç araştırma istasyonu","Gullet Marsh","0072","Kasa","Bilgisayar parolası CLEAVES yatak odası zemininde. Panodaki 0036 numarasını ikiye katla.","İşaretli para ve sonraki şifre",-3679,-3601,2,1],
+["Araştırma istasyonu kayıkhanesi","Gullet Marsh","0212","Kapı","0072 kasasının içinden çıkar.","Crabshack VF5",-3740,-3660,2,1],
+["Vanessa'nın garajı","La Perle","92665","Garaj","Bayside dairesindeki dizüstü bilgisayar. Auntie's Place'in yanı.","Pembe Pfister Growler",-989,1405,2],
+["Grayson garajı","Grayson","2727","Garaj","Kasabanın doğu kenarındaki ahşap garaj. Moses'ın siparişi.","Declasse Vamos",-5250,6880,2,1],
+["Southside Storage","Salton","1010","Garaj","Beş adet 1010 duvar resmini bulduktan sonra.","1010 Cheetah",-1480,-900,2,1],
+["Red Apple Orchard","Kelly County","360782","Garaj","Ahırın çatı katındaki dergi.","Applesauce Bobcat",-5831,5269,1],
+["Key Lento parti evi","Key Lento","092319","Garaj","İçerideki fotoğrafın üstündeki tarih.","Spiderweb Coquette",-2420,-6120,1,1]];
+
+// Kartlar: [ad, seri, sürüm, yer, x, y, yaklaşık]
+const CARDS=[
+["Julian Cruz","Flamingos","Gümüş","Carla's Pantry'nin arkasındaki iskeleden çatıya çık, balkon korkuluğunda.",-4869,-3422],
+["Mateo Caballero","Flamingos","Altın","Watson Bay su kulesinin tepesindeki kuş yuvası. Yaklaşık 2.700 $ eder.",-4915,-3241],
+["Mateo Caballero","Flamingos","Bronz","Dino Golf'ün yanındaki 2 numaralı vuruş kafesinin köşesi.",-4500,3837],
+["Mateo Caballero","Flamingos","Gümüş","NW 11th Pl'deki yeşil beyaz evin yatak odası penceresi.",-1080,1500,1],
+["Ulysses Whitlock","Flamingos","Gümüş","Penny Haus çatısı. Otoparktan asansör, sonra döner merdiven, helikopter pisti.",-770,-1248],
+["Charlie Spears","Flamingos","Standart","Little Cuba Souvenir Shop'un batısındaki mavi evde buzdolabının üstü.",-1250,20],
+["Angel Cienfuegos","Flamingos","Gümüş","Grace Ave'de önünde Cellerica bayrağı olan beyaz ev, garajdaki dolabın üstü.",-1414,2943],
+["Angel Cienfuegos","Flamingos","Açık mavi","Omega Pkwy'deki Xero benzinliği, personel odasında mikrodalganın üstü.",-3560,836],
+["Angel Cienfuegos","Flamingos","Pembe","Abismo Key güney sahili, plaj tuvaletlerinin arka çitindeki direk.",-5128,-7309],
+["Julian Hall","Flamingos","Standart","Balsero'daki Ron Stop'n'Snack, personel odasında mikrodalganın üstü.",-2100,900,1],
+["Christel","Flamingos","Kırmızı","Tyrone'un bulunduğu çatının güneybatı köşesi.",-1000,1330,1],
+["Kyle Lewicki","Narcos","Turkuaz","Dynamix Fitness'ın arka koridorunda, soyunma odası yanındaki bank.",-363,1504],
+["Christopher Schultz","Narcos","Standart","Eris Store'da personel kapısından gir, tam karşında.",-206,397],
+["Leroy Rook","Narcos","Bronz","Royal Bay Marina ikinci kat ofisindeki kasa.",-4569,-3300],
+["Otis Adams","Narcos","Turkuaz","Havalimanı merkez terminalinde siyah koltuğun üstü.",-2148,-595],
+["Andre Stevenson","Narcos","Standart","Evergreen Mall'daki Baller World vitrini, mankenlerin altı.",-18,4013],
+["Tusi Taufua","Manatees","Standart","Grand Majestic Gym'in mutfağı, bilardo masasının yanı.",-1038,-1266],
+["Dominic Brizzolato","Manatees","Altın","Oceanarium gösteri salonu, sahne fonundaki kaplumbağanın altı.",73,-1744],
+["Georgie Macklerath","Manatees","Gümüş","Surfside Drive'daki ayçiçekli sarı evin buzdolabı.",-2300,-5700,1],
+["Christian Freeman","Bilinmiyor","Gümüş","Gellhorn Drive-In tabelasının en üst iskelesi.",-6562,3977],
+["Badge","Club de Fútbol","Bronz","The Place'in çatısındaki futbol sahası, bank ve çantanın yanı.",-568,-729],
+["Gerry Northgate","Club de Fútbol","Standart","Güney sahilindeki cankurtaran kulesinin pervazındaki dergi.",1980,-420,1],
+["Alexander Avain","Bilinmiyor","Mavi","Hamlet LTD Food Mart'ın arka odası.",-2589,-3053],
+["Motel kartları (2 adet)","Çeşitli","","Starlet Motel'in içinde. Bölüm 2 bitmeden al.",-5366,3480]];
+const SETS=[["Vice City Flamingos",24],["Vice City Narcos",24],["Vice City Manatees",24],["Vice City Club de Fútbol",30],["Liberty City Swingers",24],["Liberty City Penetrators",24],["Liberty City Wrath",24],["Los Santos Corkers",24],["Los Santos Panic",24],["Los Santos Pounders",24],["Backyard Wrestling",12],["America's Next Top Hooker",24],["Delights Dancers",18],["Jack of Hearts Dancers",36],["Nine1Nine Dancers",36],["The Legends of Ratface",36],["Right Wing: America's Hero",36],["Ed Comics Universe",36]];
+
+// Araçlar: [ad, tür, yer, not, x, y, güven, yaklaşık]
+const CARS=[
+["Truffade Thrax (Andrew Node)","Süper spor","Starfish Island güneyindeki evin garajı","En hızlı araba. Kilitli; tescili 70.000 $.",800,330,2,1],
+["Honeycomb Emerus","Süper spor","Crosstown'daki sarı çadırlı kiralama otoparkı","Gelişmiş takip cihazı var. Çıkmazsa kaydı yeniden yükle.",-786,884,2],
+["Black Widow Emerus","Süper spor","Port Vice City'nin kuzeydoğusunda konteyner","Kilitli konteyner; tescili 29.900 $.",750,-380,2,1],
+["Royal Ruby Emerus","Süper spor","Vespucci Island'ın ortasındaki garaj","Kilitsiz ve takipsiz, en iyi fırsat.",564,1301,1],
+["Gold Rush Tempesta","Süper spor","Washington Beach otoparkı","Altın kaplama.",1860,1750,1,1],
+["Dante'nin Vitello'su","Süper spor","Starfish Island'ın batısındaki malikâne","Korumalı; tescili 43.750 $.",620,480,2,1],
+["Lustrous Toros","SUV","Casanova Island'ın güneyindeki garaj","Çıkarmak için diğer arabaları çek. Takipli.",876,1300,2],
+["Red Queen Dubsta","SUV","Leaf Links'in uzak ucundaki malikâne","Az koruma var.",600,2850,1,1],
+["Fatstaks ve Gilded Dubsta","SUV","Starfish Island'ın güneybatısı","İki ev yan yana.",690,390,1,1],
+["'97 Penumbra FF","Tuner","Vespucci Island'ın kuzeyindeki garaj","Yan kapıyı kır, alarm çalar. Tescili 6.750 $.",560,1400,2],
+["Drifter Elegy","Tuner","Gellhorn Raceway'in kuzeyindeki garaj","Yol tutuşu ve driftiyle öne çıkar.",-6733,2500,1,1],
+["Black Moth Kamacho","Arazi","Watson Bay kuzeydoğusundaki çete üssü","Ana binanın altındaki garaj; tescili 6.700 $.",-4500,-2900,1,1],
+["Vanessa'nın Growler'ı","Girlypop","Auntie's Place yanı, La Perle","Garaj şifresi 92665. Bölüm 3 bitmeden al.",-989,1405,2],
+["Lipgloss Vitello","Girlypop","Crosstown kiralama otoparkı","Honeycomb Emerus ile aynı yer.",-760,860,2],
+["Princess Jubilee","Girlypop","Catalan Island'ın kuzeydoğusu","Takipli. Köpek zararsız.",400,1290,2,1],
+["Bubblegum Growler ve Pink Licorice Astron","Girlypop","Vespucci Island'ın batısı","İkisi aynı garajda, kilitli.",500,1310,1,1],
+["Seashell Boomazoom","Girlypop","Wildland Zoo, Waxman Island","Flamingo bölümünün güneyi.",300,482,1],
+["Azalea Street Blazer","Girlypop","Pelican River, Watson Bay'in doğusu","Çimenlikte duruyor.",-4125,-3347,1],
+["Beach Candy Bobcat","Girlypop","Bobcat Bight otoparkı","",-7240,-1322,1],
+["Cotton Candy Devanity","Girlypop","Vinewood Beach","Müstakil garaj.",461,4046,1],
+["Pink Champagne Caddy","Girlypop","Waning Sands'in güneyi","",-62,3700,1,1],
+["Gilf Windsor","Girlypop","Capri'nin kuzeybatısı","Ev önü.",-7100,420,1,1],
+["Party Girl Penumbra","Girlypop","Capri'nin doğusundaki otopark","",-6450,150,1,1],
+["She's All That Blista","Girlypop","Port Gellhorn'un güneyi","Mağazanın önü.",-6430,3150,1,1],
+["Glitterbomb APOC","Girlypop","Belville'in ortasındaki garaj","Her kayıtta çıkmayabilir.",-1308,2832,1,1],
+["Ocean Pearl CB69","Girlypop","Tequesta Retreat karşısındaki iskele","Tekne.",150,-1250,1,1],
+["Infernus","Spor","Crosstown polis merkezi, 7. kat otoparkı","Kapı açılınca gizlice gir.",-782,784,2],
+["Banshee","Spor","Sunrise Premium Autos, Southside","Beyaz şeritli mavi olan.",-1618,-1810,2],
+["Itali RSX ve Windsor Drop","Spor","Bayside bayisi, Status Auto Imports","Doğu duvarından çık.",-562,1467,2],
+["Jugular","Spor","Belville, Chastity Ave","Yoksa sonra yeniden gel.",-1274,2600,2,1],
+["Rudolph Tao","Eğlenceli","Sunset Dr'daki yılbaşı evi, Key Lento","Işıkları gece en iyi görünür.",-2450,-5750,1,1],
+["Shrimp & Save Shifter","Eğlenceli","Shrimp & Save önü, Key Lento","",-2820,-6314,1],
+["Cousin Carlo's Akane","Eğlenceli","Cousin Carlo's önü, Key Lento","",-3022,-6566,1],
+["P-996 Lazer","Uçak","Mile Zero Air Station, Goose Key","Askerî üs. Güneydoğudaki toprak rampadan çitin üstünden atla.",-7053,-6872,2],
+["Rhino tank","Zırhlı","Mile Zero Air Station","Pist binasının solunda dizili. Çalmak ödül açar.",-6900,-6750,2],
+["Tek kişilik uçaklar","Uçak","Wild Hog Airfield","Açıkta park eder. Alçaktan uçarsan polis çağrılmaz.",-7335,3252,1],
+["Tallaloko helikopteri","Helikopter","Lake Tallaloko sitesi","Üç silahlı koruma.",-1600,7250,1,1]];
+
+// Silahlar: [ad, tür, yer, not, x, y, güven, yaklaşık]
+const GUNS=[
+["Assassin Nipper .38","Tabanca","Permit Keys'in doğu adası, terk edilmiş tekne","Susturuculu. Oyunun başında bedava, ilk hedefin olsun.",-5774,-6360,2],
+["Cold War 556","Piyade tüfeği","Big Pine sığınağı","Erken alınabilir.",-5333,-1700,1],
+["Drug Mule KZ-59","Hafif makineli","Riquezas Keys'in kuzeyinde deniz dibi","Yüzen paketleri takip et.",-8048,-6650,1,1],
+["Couch Potato Mustang .357","Tabanca","Tanglewood Ln karavan parkı","Ağaca bak.",-6466,3690,1],
+["Kingfishers Laird 350","Keskin nişancı","Kingfisher üssü, Wetman Bay","Susturucu takılamaz.",-4300,-4700,1,1],
+["Kingfishers W-22","Hafif makineli","Wetman Bay'deki balıkçı kulübesi","Kaçırılmaz.",-4381,-4770,1],
+["Swamp Bait Akulus","Piyade tüfeği","Pelican Valley'de yıkık kulübe","SM-69 ile aynı yerde.",-3748,-2850,2,1],
+["Cruel Huntsman's SM-69","Keskin nişancı","Pelican Valley'de yıkık kulübe","İskelenin üstünde, yanında mermisi var.",-3700,-2820,2,1],
+["Turnt Nipper .38","Tabanca","Bobcat Bight, ağaca takılmış paraşütçü","İpleri tüfekle vur.",-7240,-1250,1],
+["Scrapper VF5C","Hafif makineli","La Cascara Motel, en üst kat","Susturuculu. Önce çete üssünü temizle.",-6870,3930,1],
+["Kolt & Associates 556","Piyade tüfeği","Kolt zulası, mutfak masası","Kasanın yanında.",-6540,4300,1,1],
+["Crabshack VF5","Hafif makineli","Gullet Marsh kayıkhanesi","Kapı şifresi 0212.",-3740,-3700,2,1],
+["Ride Free H&L .38","Tabanca","Thirsty Wolf arka odası","Kasanın yanında, şifre 1982.",-2025,3860,2],
+["La Polilla Negra tüfeği","Tüfek","Palmer Fishing Warehouse","Kasa şifresi 1886.",-5393,-3112,1],
+["San4San Gorse 425","Pompalı","Parlor Apartments, Rockridge","",-1328,716,1],
+["GRX 556","Piyade tüfeği","Leonida Carrier deposu, Balsero","",-2300,480,1,1],
+["Iron & Oak WCR1 ve Dazzler DW-9","Tüfek ve tabanca","Iron & Oak, Stockyard","Satın alınır.",-270,1832,1],
+["Bruiser Super400","Pompalı","Vice City Gun & Pawn, Rockridge","5.930 $.",-1252,642,1],
+["Vice City Heathen","Tüfek","Prestige Firearms, Ocean Beach","5.150 $.",1780,650,1,1],
+["Cargo H&L .38 ve Mercenary LMG 6","Tabanca ve makineli","Port Vice City konteynerleri","Korumalı bölge.",597,-505,2,1],
+["FIB SM-69","Keskin nişancı","Vice Beach'te iki hastane arasındaki gökdelen çatısı","Bir hikâye görevinden sonra.",1650,1500,1,1],
+["Donnie'nin H&L .38'i","Tabanca","Don Gone görevi, araba bagajı","KAÇIRILABİLİR.",-2650,-5650,2,1],
+["Monty'nin tabancası","Tabanca","The Missing Link görevi","KAÇIRILABİLİR.",-339,1760,2,1],
+["Francisco'nun LMG-6'sı","Makineli","VCIA Takedown görevi","KAÇIRILABİLİR.",-2200,-500,2,1]];
+
+// Yan görevler: [ad, bölüm, yer, açıklama, ödül, x, y, sayılır mı, yaklaşık]
+const SIDE=[
+["Kirk: Skunk Ape avı","Bölüm 1","İlan Skeeter's'ta, Hamlet","İlanı oku, Kirk'ü ara. Üç görev, gece. Sonuncusu yalnız Lucia ile.","1.000 $, Mister Mangrove Laird 350, 10.000 $'a kadar",-2591,-3875,1],
+["Kyle McKittrick","Bölüm 2","İlan Starlet Motel girişinde","Pilot aranıyor ilanı. Üç görev, çiftlikte başlar.","1.400 $, kalıcı dayanıklılık, uçak",-5313,3513,1],
+["Alvan West: Kayıp kişiler","Bölüm 2","İlan Port Gellhorn'da","Kayıp ilanındaki kişileri bul.","",-6420,3450,1,1],
+["Dr. Merle: No Flushers","Bölüm 2","Umumi tuvaletteki QR ilan, Port Gellhorn","Leonida'daki işaretleri bul.","Kalıcı en yüksek dayanıklılık",-6500,3560,1,1],
+["Yago: Sokak yarışları","Bölüm 3","Salton","Çoğu yalnız Jason ile. Bir yarış süreli, kaçırılabilir.","",-1413,-549,1],
+["Papa Audacity","Bölüm 3","Ocean Beach'in güney ucundaki siyah mor çadır","Çadıra gir.","",1900,-600,1,1],
+["Pilot Pete","Bölüm 4","Sundown Private Airfield, kırmızı kapı","Yalnız Jason, Pool Day'den sonra.","",-817,4360,1],
+["Freddie","Bilinmiyor","Yeri kaynaklarda net değil, Vice City","Ödül için sayılan sekiz hattan biri.","",-700,200,1,1],
+["Kenton: Batık dalışları","Bölüm 1","Island Dreams, Key Lento","Yedi set. %100 için beşi yeterli.","Toplamda on binlerce dolar",-2006,-5710,0],
+["Billy","Bölüm 2","Thrillbilly Mud Club","Motokros ve soygun.","Kendi ödülü var",-3857,4975,0],
+["Andy ve Cellerica","Bölüm 3","Cellerica Empowerment Center, Belville","Yalnız Lucia.","Kendi ödülü var",-1274,2682,0],
+["Wyman'ın klasikleri","Bölüm 2","Starlet Motel çevresi","Hurdaları tara, klasik araba topla.","Klasik arabalar",-5250,3420,0,1],
+["Shirley'nin işleri","Bölüm 1","Key Lento","KAÇIRILABİLİR: yalnızca Bölüm 1.","",-2380,-5640,0,1]];
+
+const GARAGES=[["Mitchell Auto Center","4.000 $",-5000,3300],["7th Avenue Garage","12.000 $",-1406,-683,1],["Vela Rota Drive","24.000-30.000 $",-6843,15,1],["Persistence Road","7.600-9.500 $",-1712,2638,1],["Wyatt Motors","21.600 $",-2693,4018,1],["Bonita Court","34.000 $",1510,2054,1],["Atlantic Court","40.000 $",1822,1021,1],["Store 'N' Bolt","16.800 $",-2900,4500]];
+const BANKS=[["Fleeca","Key Lento","5.000-20.000 $",0,-2694,-6148],["Shorefront","Watson Bay","5.000-20.000 $",0,-5058,-3281],["Gibson Brothers","Capri","10.000-30.000 $",0,-6935,281],["Lombank","Peacock Bay","5.000-20.000 $",0,-1324,-1797],["Shorefront","Downtown","5.000-15.000 $",0,-767,-238,1],["Shorefront","Rockridge","5.000-20.000 $",0,-1353,803],["Lombank","Bayside","15.000-45.000 $",0,-351,1610],["Druthers State Bank","Belville","15.000-45.000 $",0,-1393,2792],["Shorefront","Ambrosia","5.000-15.000 $",0,-2765,4379],["Fleeca kasa dairesi","Vice City Havalimanı","100.000-150.000 $",1,-2050,-650,1],["Fleeca kasa dairesi","Tequesta","65.000-110.000 $",1,-945,-1088],["Lombank kasa dairesi","Downtown","135.000-205.000 $",1,-603,-291],["Lombank kasa dairesi","Ocean Beach","135.000-205.000 $",1,1751,1309],["Fleeca kasa dairesi","Ocean Beach","75.000-135.000 $",1,1704,58],["Shorefront kasa dairesi","Ocean Beach","95.000-140.000 $",1,1800,400,1]];
+const SHOPS=[["Ammu-Nation, Key Lento","İlk silahçın.",-2420,-5380,1],["Quickscope Ammu-Nation","Downtown.",-645,205],["Phil's Ammu-Nation","Southside, Gator Plaza.",-1839,-2477],["Barrage Gun Supply","Southwind.",-6411,-6345],["Pawn & Gun","Port Gellhorn, silah ve rehinci.",-6347,3370],["Buck's Jewelry & Pawn","Port Gellhorn, kart satılabilir.",-6427,3057],["Vice City Pawn","Crosstown, rehinci.",-672,1177],["Pawn City","Salton, rehinci.",-1452,-591],["Brian (alıcı)","İlk alıcı, en düşük fiyat.",-2582,-5782],["Dunk (alıcı)","Teslimat kutusuyla çalışır, para geç gelir.",-6435,3690],["Tyrone (alıcı)","Here, Kitty Kitty sonrası.",-1000,1330,1],["Yasmani (alıcı)","Mücevhere en iyi fiyatlardan. Boobie Time sonrası.",-1230,-60,1],["Moses (araç alıcısı)","Takipsiz araçlar. Bölüm 2.",-6330,3950,1],["Pay 'N' Spray","Araç boyar, günlük sınırla satın alır.",-2495,2145]];
+const SECRETS=[["UFO karşılaşması","Starlet Motel'in kuzeybatısındaki yol. Bölüm 1'den sonra, gece 02.00'den geç ve yalnız git. Flaşörleri yanan arabayı ara; yoksa uzaklaşıp dön.",-5600,3700,1],["Gizli bodrum","Southpoint Airfield'daki telsiz binası. UFO olayının devamı, tuş takımı kodu çoğunlukla 2134.",-2776,-4421],["Skunk Ape","Gullet Marsh'ta gece görülebilir.",-3679,-3500],["Dizi katilinin dairesi","Washington Island'daki Trinity binası. İçeri girilmiyor, çatıya bak.",1459,1915,1],["Boyalı yumurta yuvası","Vice City'nin en yüksek kulesi. Tırmanış yaklaşık yedi dakika.",-600,-200,1],["Kovboy romanı","Jacob's Tavern, Millport. Rockstar'ın eski bir oyununa selam.",-1103,6481],["Çift kanatlı uçak pisti","İlaçlama uçakları burada yeniden çıkar.",-4257,5550],["Drone yarışları","14 yerde üçer yarış. %100 için 42'sinin hepsi gerekli.",1700,900,1]];
+
+const HUND=[["Hikâye",1,"Hikâyeyi bitir. Liste ondan sonra görünür."],["İsteğe bağlı görev",100,""],["Çete üssü temizliği",39,"39/39, yedeği yok"],["Banka işi",22,"22/22, yedeği yok"],["Payday Loan soygunu",7,"7/7"],["Vitrin soygunu",34,"35 yer var"],["Dükkân soygunu",50,"91 yer var"],["Narkotik satışı ($)",100000,""],["Mücevher satışı ($)",100000,""],["İşaretli para ($)",250000,"Bir kaynak 100.000 diyor"],["Kasa dairesi",8,"8/8"],["Çalıntı araç satışı ($)",200000,""],["Kenton seti",5,"7 set var"],["Kart seti",15,"18 set var"],["WAiNK taraması",100,"108 yer var"],["Su altı keşfi",33,"33/33"],["Dergi, kitap, çizgi roman",30,"34 var"],["Meditasyon noktası",15,"18 var"],["Kokain flamingosu",100,"125 var. Siyah beyaz gagalı olanları vur."],["Tekil çalma listesi",2,"2/2"],["Stil",70,"79 var"],["Tekil yarış galibiyeti",30,"40 var"],["Yarış görevi altını",10,"Bir kaynak 30 diyor"],["Poligon altını",42,"42/42"],["Oyun makinesi",4,"4/4"],["Bilardo rakibi",5,"7 var"],["Mini golf sahası",2,"3 var"],["Basket potası",90,"100 var, 90 farklı pota"],["Drone yarışı",42,"42/42"],["Atlayış ve akrobasi",300,"397 var"],["Challenge",70,"80 var"],["Av hedefi destesi",15,"15/15, yalnız Jason"],["Temel araç modeli",200,"277 var"],["Standart silah",50,"66 var"],["İncelenen hayvan",100,"255 var, dürbün yeterli"]];
+// ---------- ortak ----------
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const low=s=>s.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i');
+const KEY='flamingo-pusulasi-1';
+let S={done:{},num:{},mine:[],on:['gorev','kasa','kart','arac','silah','benim'],xb:0,sp:0,open:{},calc:{rel:4,pro:'P',sav:2,men:'v',fin:'y'}};
+try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+let tt;const toast=t=>{$('toast').textContent=t;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,1800)};
+const copy=t=>navigator.clipboard?.writeText(t).then(()=>toast('Kopyalandı: '+(t.length>40?'yedek kodu':t)),()=>toast('Kopyalanamadı, elle seç'));
+const chk=(id,l)=>`<input type="checkbox" data-done="${id}" ${S.done[id]?'checked':''} aria-label="${esc(l)} tamamlandı">`;
+const go=(id,t='Haritada göster')=>`<button class="lnk" data-go="${id}">${t}</button>`;
+const flag=n=>n?`<p class="${/KAÇIR|KARAR|GERİ/.test(n)?'flag':'wh'}">${n}</p>`:'';
+const WHO={J:'Jason',L:'Lucia',JL:'Jason ve Lucia'},CONF=['Kaynaklar çelişiyor','Tek kaynak','İki veya daha çok kaynak'];
+
+// ---------- iğneler ----------
+const P=[],pin=(id,c,t,sub,x,y,o={})=>P.push({id,c,t,sub,X:(x+8700)/10,Y:(9300-y)/10,...o});
+CH.forEach(c=>c.m.forEach((m,i)=>pin(`g${c.n}-${i}`,'gorev',m[0],`Bölüm ${c.n}, görev ${i+1}. ${WHO[m[1]]}`,m[2],m[3],{ch:c.n,pl:m[4],d:m[5],r:m[6],n:m[7],ms:/KAÇIR/.test(m[7])})));
+SIDE.forEach((s,i)=>pin('y'+i,'yan',s[0],s[1]+(s[7]?'. Yabancılar ödülüne sayılır':''),s[5],s[6],{pl:s[2],d:s[3],r:s[4],ap:s[8],ms:/KAÇIR|kaçırıl/.test(s[3])}));
+SAFES.forEach((s,i)=>pin('k'+i,'kasa',s[0],s[3]+' şifresi, '+s[1],s[6],s[7],{code:s[2],d:s[4],r:s[5],cf:s[8],ap:s[9],ms:/Vanessa/.test(s[0])}));
+CARDS.forEach((s,i)=>pin('c'+i,'kart',s[0]+(s[2]?` (${s[2]})`:''),'Kart serisi: '+s[1],s[4],s[5],{d:s[3],ap:s[6],ms:/Motel/.test(s[0])}));
+CARS.forEach((s,i)=>pin('a'+i,'arac',s[0],s[1],s[4],s[5],{pl:s[2],d:s[3],cf:s[6],ap:s[7],ms:/Vanessa/.test(s[0])}));
+GUNS.forEach((s,i)=>pin('s'+i,'silah',s[0],s[1],s[4],s[5],{pl:s[2],d:s[3],cf:s[6],ap:s[7],ms:/KAÇIR/.test(s[3])}));
+GARAGES.forEach((s,i)=>pin('p'+i,'garaj',s[0],'Satın alınabilir garaj',s[2],s[3],{r:s[1],ap:!s[4]}));
+BANKS.forEach((s,i)=>pin('b'+i,'banka',s[0]+', '+s[1],s[3]?'Büyük banka: güvenlik aracını izle, kasa dairesi açılınca gir. Anında 4 yıldız.':'Küçük banka: çekmece ve kasa. Kasa şifresi her seferinde rastgele.',s[4],s[5],{r:s[2],ap:s[6]}));
+SHOPS.forEach((s,i)=>pin('m'+i,'magaza',s[0],s[1],s[2],s[3],{ap:s[4]}));
+SECRETS.forEach((s,i)=>pin('q'+i,'sir',s[0],'',s[2],s[3],{d:s[1],ap:s[4]}));
+const mine=()=>S.mine.map((m,i)=>({id:'u'+i,c:'benim',t:m[0],sub:'Senin iğnen',X:m[1],Y:m[2],mi:i}));
+const allP=()=>P.concat(mine(),tmp||[]),byId=id=>allP().find(p=>p.id===id);
+const G={gorev:'M12 2l3 7 7 .6-5.300 4.700 1.600 7.200L12 17.600 5.700 21.500l1.600-7.200L2 9.600 9 9z',yan:'M3 4h18v12H11l-5 5v-5H3z',kasa:'M3 3h18v18H3zm9 4a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4z',kart:'M6 2h12v20H6zm6 5l-3.500 5 3.500 5 3.500-5z',arac:'M5 6h14l3 7v6h-3v-2H5v2H2v-6zm1.500 2L5 12h14l-1.500-4z',silah:'M2 6h20v5h-9l-1 3H9l-1 6H3l2-9H2z',garaj:'M12 3l10 6v12h-4v-9H6v9H2V9zM8 14h8v2H8zm0 4h8v2H8z',banka:'M12 2l10 6v2H2V8zM4 12h3v6H4zm6 0h4v6h-4zm7 0h3v6h-3zM2 20h20v2H2z',magaza:'M4 3h16l2 7H2zm0 9h16v9h-6v-6h-4v6H4z',sir:'M12 4c6 0 10 8 10 8s-4 8-10 8S2 12 2 12s4-8 10-8zm0 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',benim:'M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z'};
+const ico=c=>`<svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="${G[c]}"/></svg>`,dot=c=>`<i class="ic" style="background:${CATS[c][1]}">${ico(c)}</i>`;
+
+// ---------- harita görseli ----------
+// Karolar: [seviye, satır, sütun]. Birim = 10 m. Seviye 5'te 1 piksel 1 metre.
+const TILES=[[2,0,0],[3,0,0],[3,0,1],[3,1,0],[3,1,1],[3,2,0],[3,2,1],[4,0,0],[4,0,1],[4,0,2],[4,1,0],[4,1,1],[4,1,2],[4,1,3],[4,2,0],[4,2,1],[4,2,2],[4,2,3],[4,3,0],[4,3,1],[4,3,2],[4,4,0],[4,4,1],[4,4,2],[4,4,3],[5,0,2],[5,0,3],[5,0,4],[5,1,1],[5,1,2],[5,1,3],[5,1,4],[5,1,5],[5,2,0],[5,2,1],[5,2,2],[5,2,3],[5,2,4],[5,2,5],[5,3,0],[5,3,1],[5,3,2],[5,3,3],[5,3,4],[5,3,5],[5,3,6],[5,4,0],[5,4,1],[5,4,2],[5,4,3],[5,4,4],[5,4,5],[5,4,6],[5,5,0],[5,5,1],[5,5,2],[5,5,3],[5,5,4],[5,5,5],[5,5,6],[5,6,1],[5,6,2],[5,6,3],[5,6,4],[5,6,5],[5,7,0],[5,7,1],[5,7,2],[5,7,3],[5,7,4],[5,8,0],[5,8,1],[5,8,2],[5,8,3],[5,8,5],[5,8,6]],Z0=[-154,-94],SZ=z=>z===2?1843.2:204.8*2**(5-z),imgs=new Map();
+function tiles(vx,vy){const need=k*Math.min(devicePixelRatio||1,2)/10,lv=need>.7?5:need>.34?4:need>.16?3:2,want=new Set();
+ for(const [z,r,c] of TILES){if(z!==2&&z!==lv)continue;const s=SZ(z),x=Z0[0]+c*s,y=Z0[1]+r*s,m=60/k;
+  if(z!==2&&(x>vx+W/k+m||y>vy+H/k+m||x+s<vx-m||y+s<vy-m))continue;
+  const n=z+'-'+r+'-'+c;want.add(n);if(!imgs.has(n)){const i=new Image;i.alt='';i.draggable=false;i.decoding='async';i.src=`harita/${n}.webp`;i.style.cssText=`left:${x}px;top:${y}px;z-index:${z}`;
+   // Kenar karoları daha kısa olduğu için boyutu yüklenince ver
+   const sc=z===2?.8:2**(5-z)/10;i.onload=()=>{i.style.width=i.naturalWidth*sc+.06+'px';i.style.height=i.naturalHeight*sc+.06+'px';i.ok=1;redraw()};imgs.set(n,i);$('tiles').append(i)}}
+ // Eski seviyeyi, yenisi yüklenene kadar tut
+ const ready=[...want].every(n=>imgs.get(n).ok);if(ready)for(const [n,i] of imgs)if(!want.has(n)){i.remove();imgs.delete(n)}
+ $('tiles').style.transform=`scale(${k}) translate(${-vx}px,${-vy}px)`}
+
+// ---------- mekânlar ----------
+let YER=[],tmp=null;
+fetch('mekanlar.json').then(r=>r.json()).then(d=>{YER=d.map(m=>({t:m[0],st:m[1],ar:m[2],X:(m[3]+8700)/10,Y:(9300-m[4])/10,ic:m[5]}));redraw();if(sel)pick(sel)}).catch(()=>{});
+const DIR=['doğuda','kuzeydoğuda','kuzeyde','kuzeybatıda','batıda','güneybatıda','güneyde','güneydoğuda'];
+function where(p){if(!YER.length)return '';const a=YER.map(m=>[Math.hypot(m.X-p.X,m.Y-p.Y)*10,m]).filter(m=>m[0]<900).sort((x,y)=>x[0]-y[0]);if(!a.length)return '';
+ const ar=a.find(m=>m[1].ar&&m[0]<500)?.[1].ar||'',st=a.find(m=>m[1].st&&m[0]<(p.ap?0:70))?.[1].st||'';
+ const nb=a.filter((m,i)=>m[1].t&&m[1].t!==p.t&&a.findIndex(n=>n[1].t===m[1].t)===i).slice(0,3).map(([d,m])=>`<li><b>${esc(m.t)}</b> ${d<12?'aynı noktada':`${Math.round(d/5)*5} m ${DIR[(Math.round(Math.atan2(p.Y-m.Y,m.X-p.X)/(Math.PI/4))+8)%8]}`}</li>`).join('');
+ return `<div class="nr">${ar||st?`<p><b>Nerede:</b> ${esc([st,ar].filter(Boolean).join(', '))}</p>`:''}${nb?`<p>Yakınında:</p><ul>${nb}</ul>`:''}</div>`}
+
+// ---------- harita davranışı ----------
+const M=$('map');let k=1,cx=520,cy=830,W=800,H=700,sel=null,placing=false,raf=0;
+const minK=()=>Math.min(W/1240,H/1760),clampV=()=>{k=Math.max(minK(),Math.min(24,k));cx=Math.max(-100,Math.min(1200,cx));cy=Math.max(-40,Math.min(1720,cy))};
+const shown=()=>{const c=+$('chsel').value;return allP().filter(p=>($('miss').checked?p.ms:S.on.includes(p.c))&&(p.c!=='gorev'||!c||p.ch===c)&&!($('hide').checked&&S.done[p.id])||p.id===sel)};
+let groups=[];
+function draw(){raf=0;clampV();const vx=cx-W/2/k,vy=cy-H/2/k;tiles(vx,vy);
+ const cs=[];for(const p of shown()){const x=(p.X-vx)*k,y=(p.Y-vy)*k;if(x<-60||y<-60||x>W+60||y>H+60)continue;const g=p.id===sel?0:cs.find(c=>!c.solo&&Math.hypot(c.x-x,c.y-y)<34);if(g)g.a.push(p);else cs.push({x,y,a:[p],solo:p.id===sel})}
+ groups=cs;$('pins').innerHTML=cs.map((c,i)=>{const p=c.a[0],one=c.a.length===1;return `<button data-g="${i}" class="${one?(S.done[p.id]?'done ':'')+(p.ap?'ap ':'')+(p.id===sel?'sel':''):'cl'}" style="transform:translate(${c.x.toFixed(1)}px,${c.y.toFixed(1)}px);${one?'background:'+CATS[p.c][1]:''}" aria-label="${one?esc(p.t):c.a.length+' işaret'}" title="${one?esc(p.t):c.a.length+' işaret'}">${one?ico(p.c):c.a.length}</button>`}).join('');
+ // Etiketler: önemliden önemsize, çakışan atlanır
+ const lb=[],out=[],put=(t,x,y,c,offs,must)=>{const w=t.length*(c==='m'?3.4:c==='p'?3.7:4.6)+5,h=c==='m'?15:19;if(x<-w||y<-20||x>W+w||y>H+20)return;
+  const bad=([d,o])=>c==='t'&&(x+d<w||x+d>W-w)||cs.some(c=>Math.abs(c.x-x-d)<w+15&&Math.abs(c.y-y-o)<25)||lb.some(l=>Math.abs(l[0]-x-d)<w+l[2]&&Math.abs(l[1]-y-o)<h);
+  const o=offs.find(o=>!bad(o))||must;if(!o)return;lb.push([x+o[0],y+o[1],w]);out.push(`<b class="${c}" style="transform:translate(${(x+o[0]).toFixed(1)}px,${(y+o[1]).toFixed(1)}px) translate(-50%,-50%)">${esc(t)}</b>`)};
+ if(k>=3.2)for(const c of cs)if(c.a.length===1){const t=c.a[0].t,s=t.length>26?t.slice(0,25)+'…':t,w=s.length*3.7+22;put(s,c.x,c.y,'p',[[0,26],[0,-26],[w,0],[-w,0]])}
+ for(const p of PLACES){const big=p[0]==='Vice City'||p[0]==='Port Gellhorn'||p[0]==='Vice Beach';if(p[3]===1?k<1.5||k>3.2:k>(big?1.1:3))continue;
+  const w=p[0].length*4.6+24;put(p[0],((p[1]+8700)/10-vx)*k,((9300-p[2])/10-vy)*k,p[3]===1?'d':p[3]===2?'w':'t',p[3]===2?[[0,0]]:[[0,0],[0,-27],[0,27],...(big?[]:[[-w,0],[w,0]])],0)}
+ if(k>=4.5&&$('names').checked){let n=0;for(const m of YER){if(!m.t||n>90)continue;if(k<7&&!m.ic)continue;const x=(m.X-vx)*k,y=(m.Y-vy)*k;if(x<0||y<0||x>W||y>H)continue;const l=lb.length;put(m.t.length>30?m.t.slice(0,29)+'…':m.t,x,y,'m',[[0,0],[0,12],[0,-12]]);n+=lb.length>l}}
+ $('labs').innerHTML=out.join('')}
+const redraw=()=>{raf||=requestAnimationFrame(draw)};
+const zoomAt=(f,x=W/2,y=H/2)=>{const wx=cx+(x-W/2)/k,wy=cy+(y-H/2)/k;k*=f;clampV();cx=wx-(x-W/2)/k;cy=wy-(y-H/2)/k;redraw()};
+const fit=()=>{k=minK();cx=505;cy=830;redraw()};
+let first=true;const roMap=new ResizeObserver(()=>{if(!M.clientWidth)return;W=M.clientWidth;H=M.clientHeight;if(first){first=false;if(!sel){k=Math.max(minK(),W/1240);cx=505;cy=H/k>1500?830:760}}redraw()});roMap.observe(M);
+const ptr=new Map();let moved=0,pd=0;
+const loc=e=>{const r=M.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+M.addEventListener('pointerdown',e=>{if(e.target.closest('#card,#zoom'))return;ptr.set(e.pointerId,loc(e));moved=0;pd=0});
+addEventListener('pointermove',e=>{const a=ptr.get(e.pointerId);if(!a)return;const b=loc(e);if(ptr.size===1){moved+=Math.hypot(b[0]-a[0],b[1]-a[1]);if(moved>5){cx-=(b[0]-a[0])/k;cy-=(b[1]-a[1])/k;M.classList.add('drag');redraw()}}
+ ptr.set(e.pointerId,b);if(ptr.size===2){const[p,q]=[...ptr.values()],d=Math.hypot(p[0]-q[0],p[1]-q[1]);if(pd)zoomAt(d/pd,(p[0]+q[0])/2,(p[1]+q[1])/2);pd=d;moved=99}});
+for(const t of['pointerup','pointercancel'])addEventListener(t,e=>{ptr.delete(e.pointerId);pd=0;M.classList.remove('drag')});
+M.addEventListener('wheel',e=>{if(e.target.closest('#card'))return;e.preventDefault();zoomAt(Math.exp(-e.deltaY*.0016),...loc(e))},{passive:false});
+M.addEventListener('keydown',e=>{if(e.target!==M)return;const d={ArrowLeft:[-60,0],ArrowRight:[60,0],ArrowUp:[0,-60],ArrowDown:[0,60]}[e.key];if(d){cx+=d[0]/k;cy+=d[1]/k;redraw();e.preventDefault()}else if(e.key==='+')zoomAt(1.4);else if(e.key==='-')zoomAt(.7)});
+M.addEventListener('click',e=>{if(moved>5||e.target.closest('#card,#zoom'))return;const[x,y]=loc(e);
+ if(placing){placing=false;M.classList.remove('place');$('add').setAttribute('aria-pressed',false);S.mine.push(['İğnem '+(S.mine.length+1),+(cx+(x-W/2)/k).toFixed(1),+(cy+(y-H/2)/k).toFixed(1)]);if(!S.on.includes('benim'))S.on.push('benim');save();cats();pick('u'+(S.mine.length-1));return}
+ const b=e.target.closest('[data-g]');if(!b){close();return}const g=groups[b.dataset.g];if(g.a.length===1)return pick(g.a[0].id);
+ const sp=Math.max(...g.a.map(p=>Math.hypot(p.X-g.a[0].X,p.Y-g.a[0].Y)));if(sp*24<34||k>=23.9)list(g.a);else{const n=g.a.length;cx=g.a.reduce((s,p)=>s+p.X,0)/n;cy=g.a.reduce((s,p)=>s+p.Y,0)/n;k*=2.4;redraw()}});
+const X='<button class="x" data-x aria-label="Kapat">×</button>';
+function close(){sel=null;tmp=null;$('card').hidden=true;redraw()}
+function list(a){$('card').hidden=false;$('card').innerHTML=X+`<h2>Bu noktada ${a.length} işaret</h2><div class="lst">${a.map(p=>`<button data-pick="${p.id}">${dot(p.c)}<span>${esc(p.t)}</span></button>`).join('')}</div>`}
+function pick(id){const p=byId(id);if(!p)return;sel=id;$('card').hidden=false;
+ $('card').innerHTML=X+`<h2>${esc(p.t)}</h2><p class="dim">${p.sub}</p>${p.code?`<div class="row"><p class="code">${p.code}</p><button class="lnk" data-copy="${p.code}">Kopyala</button></div>`:''}${p.pl?`<p><b>${p.pl}</b></p>`:''}${p.d?flag(p.d).replace('class="wh"',''):''}${p.r?`<p class="rew">${p.r}</p>`:''}${flag(p.n)}${where(p)}
+ ${p.mi>=0?`<label>Ad<input type="text" id="pname" maxlength="60" value="${esc(p.t)}"></label><button class="lnk" data-del="${p.mi}">İğneyi sil</button>`:p.id==='yer'?`<button class="btn" data-keep>Kendi iğnelerime ekle</button>`:`<label class="chk">${chk(p.id,p.t)}Tamamlandı</label>`}
+ ${p.ap||p.cf!=null?`<p class="wh">${[p.ap?'Konum yaklaşık, kesikli çerçeve bunu gösterir. Çevresine bak':'',p.cf!=null?CONF[p.cf]:''].filter(Boolean).join('. ')}.</p>`:''}`;redraw()}
+function show(id){const p=byId(id);if(!p)return;if(location.hash!=='#harita')location.hash='harita';route();sel=id;k=Math.max(k,p.ap?5:8);cx=p.X;cy=p.Y+(M.clientWidth<600?80/k:0);pick(id)}
+function cats(){$('cats').innerHTML=Object.entries(CATS).map(([c,v])=>{const a=allP().filter(p=>p.c===c),n=a.filter(p=>S.done[p.id]).length;return `<button data-cat="${c}" aria-pressed="${S.on.includes(c)}">${dot(c)}<span>${v[0]}</span><small>${c==='benim'?a.length:n+'/'+a.length}</small></button>`}).join('')}
+$('cats').onclick=e=>{const b=e.target.closest('[data-cat]');if(!b)return;const c=b.dataset.cat;S.on=S.on.includes(c)?S.on.filter(x=>x!==c):[...S.on,c];b.setAttribute('aria-pressed',S.on.includes(c));save();redraw()};
+$('all').onclick=()=>{S.on=Object.keys(CATS);save();cats();redraw()};$('none').onclick=()=>{S.on=[];save();cats();redraw()};
+$('zi').onclick=()=>zoomAt(1.5);$('zo').onclick=()=>zoomAt(1/1.5);$('zf').onclick=fit;
+$('add').onclick=()=>{placing=!placing;M.classList.toggle('place',placing);$('add').setAttribute('aria-pressed',placing);if(placing)toast('Haritada bir noktaya dokun')};
+for(const i of['hide','miss','chsel'])$(i).onchange=redraw;
+$('q').oninput=()=>{const q=low($('q').value.trim());if(q.length<2){$('res').innerHTML='';return}
+ const a=allP().filter(p=>p.id!=='yer'&&low([p.t,p.sub,p.pl,p.d,p.code].join(' ')).includes(q)).slice(0,9).map(p=>`<button data-pick="${p.id}">${dot(p.c)}<span>${esc(p.t)}</span></button>`);
+ const y=[];for(let i=0;i<YER.length&&y.length<8;i++){const m=YER[i];if(m.t&&low(m.t).includes(q))y.push(`<button data-yer="${i}">${dot('benim')}<span>${esc(m.t)}<br><small class="dim">${esc([m.st,m.ar].filter(Boolean).join(', '))}</small></span></button>`)}
+ $('res').innerHTML=a.concat(y).join('')||'<p class="dim">Sonuç yok. Daha kısa bir ad dene.</p>'};$('names').onchange=redraw;
+$('card').addEventListener('input',e=>{if(e.target.id==='pname'){S.mine[+sel.slice(1)][0]=e.target.value||'İğnem';save()}});
+
+// ---------- hikâye ----------
+const ALLM=CH.flatMap(c=>c.m.map((m,i)=>({c,m,i,id:`g${c.n}-${i}`})));let curCh=0;
+function story(){const nx=ALLM.find(a=>!S.done[a.id]),at=nx?nx.c.n:5;curCh||=at;const c=CH[curCh-1],n=ALLM.filter(a=>S.done[a.id]).length,lock=curCh>at&&!S.open[curCh];
+ $('hikaye').innerHTML=`<div class="hd"><h1>Görev akışı</h1><p>Bitirdiğin görevleri işaretle. Sayfa sıradaki görevi, nereden başladığını ve kaçırmaman gerekenleri gösterir.</p></div>
+ <div><div class="bar"><i style="width:${n/ALLM.length*100}%"></i></div><p class="wh" style="margin-top:6px">${ALLM.length} görevden ${n} tanesi bitti. Kaynaklar 90 ile 94 arasında sayıyor.</p></div>
+ ${nx?`<div id="next"><div><p>Sıradaki görev, Bölüm ${nx.c.n}</p><h2>${nx.m[0]}</h2><p>${nx.m[4]}. ${nx.m[5]}</p>${nx.m[7]?`<p><b>${nx.m[7]}</b></p>`:''}</div><button class="btn" data-go="${nx.id}">Haritada göster</button></div>`:'<div id="next"><h2>Hikâye tamam. Hileler ve %100 listesi açıldı.</h2></div>'}
+ <div id="chs" class="scroll">${CH.map(x=>`<button class="btn" data-ch="${x.n}" aria-pressed="${x.n===curCh}">Bölüm ${x.n}<small>${x.m.filter((_,i)=>S.done[`g${x.n}-${i}`]).length}/${x.m.length} görev</small></button>`).join('')}</div>
+ ${lock?`<div class="box"><h2>Bölüm ${curCh} henüz önünde</h2><p>İçerik spoiler verir.</p><button class="btn p" data-open="${curCh}" style="margin-top:14px">Yine de göster</button></div>`:`<div class="two"><div><h2>${c.t}</h2><p class="dim" style="margin:6px 0 16px">${c.sum}</p><ul class="ms">${c.m.map((m,i)=>{const id=`g${c.n}-${i}`;return `<li class="${S.done[id]?'ok':''}">${chk(id,m[0])}<div><h3>${m[0]}</h3><p class="wh">${WHO[m[1]]}, ${m[4]}</p><p>${m[5]}</p>${m[6]?`<p class="rew">${m[6]}</p>`:''}${flag(m[7])}</div>${go(id,'Harita')}</li>`}).join('')}</ul>
+ <button class="lnk" data-chall="${c.n}">Bölüm ${c.n} görevlerinin hepsini işaretle</button></div>
+ <div style="display:grid;gap:14px"><div class="box"><h2>Bölüm bitmeden</h2>${c.must.map((t,i)=>`<label class="chk">${chk(`h${c.n}-${i}`,t)}<span>${t}</span></label>`).join('')}</div><div class="box"><h2>Geri dönüş noktası</h2><p><b class="flag">${c.pnr}</b> başlamadan yeni bir yuvaya elle kayıt al. Görevler hikâye sırasında tekrar oynanamıyor.</p></div><div class="box"><h2>Üssün</h2><p>${c.base}</p></div></div></div>`}
+ <div><h2>Yan görevler</h2><p class="dim" style="margin:6px 0 14px">Yabancılar ödülü için sekiz hat gerekiyor. Sayılanlar belirtildi.</p><div class="grid">${SIDE.map((s,i)=>`<div class="it"><h3>${s[0]}</h3>${chk('y'+i,s[0])}<p class="wh">${s[1]}, ${s[2]}${s[7]?'. Ödüle sayılır':''}</p>${flag(s[3]).replace('class="wh"','')}${s[4]?`<p class="rew">${s[4]}</p>`:''}${go('y'+i)}</div>`).join('')}</div></div>`}
+
+// ---------- sonlar ----------
+function ending(){const{rel,pro,sav,men,fin}=S.calc,t=rel>=3,bad=pro==='S'||pro==='I';
+ if(t&&men==='a')return'L';if(t){if(fin==='t')return sav===2?'B':'A';if(bad)return sav===2?'E':'D';if(pro==='V')return'D';return rel===4&&sav===2?'F':'C'}
+ if(pro==='P'&&men==='v'&&sav===2)return'K';if(pro==='P'&&men==='a'&&sav>=1)return'J';if(fin==='s')return'H';return men==='a'&&sav<2?'I':'G'}
+function ends(){const c=S.calc;if(!S.sp){$('sonlar').innerHTML=`<div class="hd"><h1>Son ağacı</h1><p>Bu sayfa finali, son kararları ve kimin hayatta kaldığını anlatır.</p><div><button class="btn p" id="spo">Spoiler'ı aç</button></div><p>Spoiler'sız hazırlık: ilişkiyi 4/4 yap, iki karakteri de Professional tut, son bölümden önce Family Savings'e 2.000.000 $ yatır ve elle kayıt al.</p></div>`;return}
+ const e=ending(),E=ENDS[e],t=c.rel>=3,on=(x)=>x?' on':'',path=c.men+(t?'b':'k');
+ const seg=(n,k,o)=>`<fieldset><legend>${n}</legend><div class="seg">${o.map(([v,l])=>`<button class="btn" data-k="${k}" data-v="${v}" aria-pressed="${String(c[k])===String(v)}">${l}</button>`).join('')}</div></fieldset>`;
+ const li=(p,id,w)=>`<li class="end${on(p===path&&id===e)}"><span>${ENDS[id][0]}<small>${w}. ${ENDS[id][1]} sonu, ${CONF[ENDS[id][3]].toLocaleLowerCase('tr')}.</small></span></li>`;
+ $('sonlar').innerHTML=`<div class="hd"><h1>Son ağacı</h1><p>Durumunu seç, hangi sona gittiğini gör. Rockstar ondan fazla son olduğunu söylüyor; burada belgelenen 12 tanesi var.</p></div>
+ <div id="calc"><div>${seg('İlişki seviyesi','rel',[[1,'1/4 ya da ayrıldılar'],[2,'2/4'],[3,'3/4 Crazy in Love'],[4,'4/4 Hot Together']])}${seg('Suç profili','pro',[['P','Professional'],['H','Hardened'],['V','Violent'],['S','Psycho'],['I','Irredeemable']])}${seg('Family Savings','sav',[[0,'500 bin $ altı'],[1,'500 bin - 2 milyon $'],[2,'2 milyon $ ve üstü']])}${seg('Protective Custody: Méndez','men',[['v','Vur'],['a','Bekle, anlaş']])}
+ ${t?(c.men==='v'?seg('Köprüde','fin',[['y','Swim for It'],['t','No Surrender']]):''):seg('Kulede','fin',[['y','Stay Down'],['s','Defend Jason']])}</div>
+ <div id="out" aria-live="polite"><p>${E[1]} sonu</p><h2>${E[0]}</h2><p>${E[2]}</p><p class="tip"><b>${CONF[E[3]]}.</b> ${e==='F'?"Swim for It sonrası çıkan Exit komutuna hemen bas. Hardened profil için kaynaklar ayrışıyor, Professional en güvenlisi.":e==='C'?"Exit komutunu kaçırırsan ikisi de vurulur. 2 milyon $ ve 4/4 ilişki bunu en iyi sona çevirir.":e==='L'?"İki karakter de Professional ise Jason yine de ateş edebiliyor.":!t?"Ayrılık, düşük ilişki seviyesinde Protective Custody'nin başında gelen seçimle oluyor. Kaynaklar kule sonlarının şartlarında tam anlaşamıyor.":"İki milyon $ eşiği Protective Custody başlamadan sağlanmış olmalı."}</p></div></div>
+ <div><h2 style="margin-bottom:12px">Bütün yollar</h2><ul class="tree"><li class="on"><span>Protective Custody</span><ul>
+ <li class="${on(c.men==='v')}"><span>Méndez'i vur</span><ul><li class="${on(path==='vb')}"><span>Birlikteler: köprü</span><ul>${li('vb','F','4/4, 2 milyon $, Professional, Swim for It ve Exit')}${li('vb','C','Professional ya da Hardened, Swim for It ve Exit')}${li('vb','D','Violent ya da daha kötü, Swim for It')}${li('vb','E','Psycho ya da Irredeemable, 2 milyon $, Swim for It')}${li('vb','B','2 milyon $, No Surrender')}${li('vb','A','2 milyon $ altı, No Surrender')}</ul></li>
+ <li class="${on(path==='vk')}"><span>Ayrılar: kule</span><ul>${li('vk','K','Professional, 2 milyon $')}${li('vk','G','Stay Down')}${li('vk','H','Defend Jason')}</ul></li></ul></li>
+ <li class="${on(c.men==='a')}"><span>Bekle, anlaş</span><ul><li class="${on(path==='ab')}"><span>Birlikteler: bataklık</span><ul>${li('ab','L','Anlaşmayı kabul et')}</ul></li><li class="${on(path==='ak')}"><span>Ayrılar: kule</span><ul>${li('ak','J','Professional, en az 500 bin $')}${li('ak','I','2 milyon $ altı, Stay Down')}${li('ak','G','2 milyon $, Stay Down')}${li('ak','H','Defend Jason')}</ul></li></ul></li></ul></li></ul></div>
+ <div><h2 style="margin-bottom:12px">Hikâyedeki kararlar</h2><div class="dec">${CHOICES.map(x=>`<div class="box"><div><h3>${x[0]}</h3><p class="wh">${x[1]}</p></div><dl><div><dt>${x[2]}</dt><dd>${x[3]}</dd></div><div><dt>${x[4]}</dt><dd>${x[5]}</dd></div></dl></div>`).join('')}</div></div>`}
+$('sonlar').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='spo')S.sp=1;else if(b.dataset.k){const{k:key,v}=b.dataset;S.calc[key]=/^\d$/.test(v)?+v:v;const t=S.calc.rel>=3;if(t&&S.calc.fin==='s'||!t&&S.calc.fin==='t')S.calc.fin='y'}else return;save();const f=b.dataset;ends();if(f.k)$('sonlar').querySelector(`[data-k="${f.k}"][data-v="${f.v}"]`)?.focus()};
+
+// ---------- hileler ----------
+const ROT={U:0,R:90,D:180,L:270},TRW={U:'Yukarı',R:'Sağ',D:'Aşağı',L:'Sol'};
+const keys=c=>`<span class="keys" role="img" aria-label="${[...c].map(x=>TRW[x]).join(', ')}">${[...c].map(x=>`<i><svg viewBox="0 0 24 24" style="transform:rotate(${ROT[x]}deg)"><path d="M12 3l9 10h-6v8H9v-8H3z"/></svg></i>`).join('')}</span>`;
+function cheats(){$('hileler').innerHTML=`<div class="hd"><h1>Hile kodları</h1><p>61 kodun hepsi. Yön dizileri PS5 ve Xbox'ta aynı.</p></div>
+ <div id="how"><div><b>1. Hikâyeyi bitir</b>Kodlar ondan önce çalışmaz. İlerleme menüsünde Hileler sayfası açılır, her kodun ayrıca kendi şartı var.</div><div><b>2. Telefonu aç</b>D-pad yukarı ile telefonu çıkar, <span id="hold"></span> tuşlarını birlikte basılı tut.</div><div><b>3. Yönleri gir</b>Hile açıkken kayıt ve kupalar kapanır. Oyunu yeniden başlatınca normale döner.</div></div>
+ <div class="bars"><input type="search" id="cq" placeholder="Hile ara: tank, mermi, para" aria-label="Hile ara"><button class="btn" data-xb="0">PS5</button><button class="btn" data-xb="1">Xbox</button></div><div id="clist" style="display:grid;gap:32px"></div>`;
+ const pad=()=>{$('hold').innerHTML=S.xb?'<b style="display:inline;font-size:inherit">LB + RB</b>':'<b style="display:inline;font-size:inherit">L1 + R1</b>';$('hileler').querySelectorAll('[data-xb]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.xb===+S.xb))};
+ const lst=()=>{const q=low($('cq').value.trim());$('clist').innerHTML=CHEATS.map(([g,a])=>{const f=a.filter(c=>low(c.slice(0,3).join(' ')+' '+g).includes(q));return f.length?`<div><h2 style="margin-bottom:10px">${g}</h2>${f.map(c=>`<div class="ch"><div><h3>${c[0]}</h3><p>${c[1]}</p><p class="wh">Şart: ${c[2]}</p></div>${keys(c[3])}<button class="lnk" data-copy="${[...c[3]].map(x=>TRW[x]).join(', ')}">Kopyala</button></div>`).join('')}</div>`:''}).join('')||'<p>Bu aramaya uyan hile yok. Ölümsüzlük kodu oyunda bulunmuyor; en yakını Zırh ve Düşme hasarı yok.</p>'};
+ pad();lst();$('cq').oninput=lst;$('hileler').onclick=e=>{const b=e.target.closest('[data-xb]');if(b){S.xb=+b.dataset.xb;save();pad()}}}
+
+// ---------- şifreler ----------
+function safes(){$('sifreler').innerHTML=`<div class="hd"><h1>Kasa ve kapı şifreleri</h1><p>Çete üsleri, garajlar ve kapılar için sabit kodlar. Banka ve Payday Loan kasalarının şifresi her soygunda değişir: yapışkan notlara, ekranlara ve etkisiz hâle getirdiğin görevlilere bak.</p></div>
+ <div class="bars"><input type="search" id="sq" placeholder="Yer ya da semt ara" aria-label="Şifre ara"></div>
+ <table class="stack"><thead><tr><th>Yer</th><th>Şifre</th><th>İpucu ve içerik</th><th>Güven</th><th></th><th>Açtım</th></tr></thead><tbody id="sb"></tbody></table>`;
+ const f=()=>{const q=low($('sq').value.trim());$('sb').innerHTML=SAFES.map((s,i)=>low(s.slice(0,6).join(' ')).includes(q)?`<tr><td><b>${s[0]}</b><br><span class="wh">${s[3]}, ${s[1]}</span></td><td><button class="lnk code" data-copy="${s[2]}" aria-label="${s[2]} kopyala">${s[2]}</button></td><td>${s[4]}${s[5]?` <span class="rew">${s[5]}.</span>`:''}</td><td class="wh">${CONF[s[8]]}</td><td>${go('k'+i,'Harita')}</td><td>${chk('k'+i,s[0])}</td></tr>`:'').join('')||'<tr><td>Bu aramaya uyan şifre yok.</td></tr>'};f();$('sq').oninput=f}
+
+// ---------- araç ve silah ----------
+let gt='arac',gk='';
+function gar(){const A=gt==='arac'?CARS:GUNS,pre=gt==='arac'?'a':'s',ty=[...new Set(A.map(a=>a[1]))];
+ $('garaj').innerHTML=`<div class="hd"><h1>Özel araçlar ve silahlar</h1><p>Yeri kaynaklarca verilmiş ${CARS.length} araç ve ${GUNS.length} silah. Kilitli arabaların çoğu için Bölüm 3'teki Key Cloner gerekir.</p></div>
+ <div class="bars"><button class="btn" data-gt="arac" aria-pressed="${gt==='arac'}">Araçlar</button><button class="btn" data-gt="silah" aria-pressed="${gt==='silah'}">Silahlar</button><select id="gk" aria-label="Tür" style="width:auto;flex:1 1 200px"><option value="">Bütün türler</option>${ty.map(t=>`<option ${t===gk?'selected':''}>${t}</option>`).join('')}</select></div>
+ <div class="grid">${A.map((a,i)=>gk&&a[1]!==gk?'':`<div class="it"><h3>${a[0]}</h3>${chk(pre+i,a[0])}<p class="wh">${a[1]}</p><p>${a[2]}</p>${flag(a[3])}${go(pre+i)}</div>`).join('')}</div>
+ ${gt==='silah'?`<div class="two"><div><h2>Önerilen donanım</h2><table><tbody><tr><td><b>İlk alışveriş</b></td><td>Moreland 850 pompalı, 350 $</td></tr><tr><td><b>İlk bedava silah</b></td><td>Assassin Nipper .38, susturuculu</td></tr><tr><td><b>Ana tüfek</b></td><td>Duke 556, 1.450 $</td></tr><tr><td><b>Yan silah</b></td><td>Girardi ES9 ve bir Hawk & Little tabanca</td></tr><tr><td><b>Pompalı</b></td><td>Girardi AZ1200</td></tr><tr><td><b>Keskin nişancı</b></td><td>Fairview FF-50, 3.975 $</td></tr></tbody></table></div><div class="box"><h2>Silahını kaybetme</h2><p>Satın aldığın silah iki karaktere de gelir ve dolaptan geri alınır. Yerden aldığın sahipsiz silah, ölürsen ya da yakalanırsan gider; arabanın bagajına koy.</p></div></div>`:''}`;
+ $('gk').onchange=e=>{gk=e.target.value;gar()}}
+$('garaj').onclick=e=>{const b=e.target.closest('[data-gt]');if(b){gt=b.dataset.gt;gk='';gar()}};
+
+// ---------- takip ----------
+const cnt=(id,n,max,sub)=>{const v=S.num[id]||0;return `<div class="cnt"><label for="n-${id}">${n}<small>Hedef ${max.toLocaleString('tr')}${sub?'. '+sub:''}</small></label><input type="number" inputmode="numeric" min="0" id="n-${id}" data-num="${id}" data-max="${max}" value="${v||''}" placeholder="0"><div class="bar"><i style="width:${Math.min(100,v/max*100)}%"></i></div></div>`};
+function sumT(){const h=HUND.filter((x,i)=>(S.num['h'+i]||0)>=x[1]).length,s=SETS.filter((x,i)=>(S.num['s'+i]||0)>=x[1]).length;$('ts').innerHTML=`%100 listesinde <b>${h}/35</b> madde, kartlarda <b>${s}/18</b> seri tamam.`}
+function track(){$('takip').innerHTML=`<div class="hd"><h1>Koleksiyon ve %100</h1><p id="ts" style="font-size:20px"></p><p>Oyundaki liste İlerleme, İstatistikler, %100 altında ve hikâyeden sonra açılır. Hiçbir madde kalıcı olarak kaçmaz.</p></div>
+ <div><h2>%100 listesi</h2><div class="cols">${HUND.map((h,i)=>cnt('h'+i,h[0],h[1],h[2])).join('')}</div></div>
+ <div><h2>480 kart, 18 seri</h2><p class="dim" style="margin:6px 0">Üç seri bir kupa, on beş seri %100 için yeter. Rehincide sattığın kart koleksiyonda sayılmaya devam eder.</p><div class="cols">${SETS.map((h,i)=>cnt('s'+i,h[0],h[1],h[0].includes('Flamingos')?'Bubblegum hilesini açar':'')).join('')}</div></div>
+ <div><h2 style="margin-bottom:12px">Yeri bilinen kartlar</h2><p class="dim" style="margin-bottom:12px">Tam 480'lik liste değil: konumu tarif edilmiş ${CARDS.length} kayıt.</p><div class="grid">${CARDS.map((c,i)=>`<div class="it"><h3>${c[0]}</h3>${chk('c'+i,c[0])}<p class="wh">${[c[1],c[2]].filter(Boolean).join(', ')}</p><p>${c[3]}</p>${go('c'+i)}</div>`).join('')}</div></div>
+ <div class="box"><h2>İlerlemeni taşı</h2><p>İlerleme bu tarayıcıda saklanır. Başka cihaza geçirmek için kodu kopyala, orada yapıştır.</p><div class="bars" style="margin-top:12px"><button class="btn" id="exp">Yedek kodunu kopyala</button><input type="text" id="imp" placeholder="Yedek kodunu yapıştır" aria-label="Yedek kodu"><button class="btn" id="imb">Yükle</button></div></div>`;sumT();
+ $('exp').onclick=()=>copy(btoa(unescape(encodeURIComponent(JSON.stringify(S)))));
+ $('imb').onclick=()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob($('imp').value.trim()))));if(typeof o.done!=='object'||typeof o.num!=='object'||!Array.isArray(o.mine))throw 0;
+  S.done=o.done;S.num={};for(const i in o.num)S.num[i]=+o.num[i]||0;S.mine=o.mine.map(m=>[String(m[0]).slice(0,60),+m[1]||0,+m[2]||0]);save();cats();track();toast('İlerleme yüklendi')}catch{toast('Kod okunamadı, tamamını yapıştır')}}}
+$('takip').addEventListener('input',e=>{const d=e.target.dataset;if(!d.num)return;S.num[d.num]=Math.max(0,+e.target.value||0);save();e.target.parentNode.querySelector('i').style.width=Math.min(100,S.num[d.num]/d.max*100)+'%';sumT()});
+
+// ---------- ipuçları ----------
+$('ipuclari').innerHTML=`<div class="hd"><h1>Bilmen gerekenler</h1><p>Para, ilişki, suç profili ve ulaşım. Sonunu bunlar belirliyor.</p></div><div class="tips">${[
+["Para",["Bölüm 1'de para biriktirme, bölüm sonunda silinir.","Bölüm 2'den sonra en düzenli gelir Moses'a takipsiz araba satmak.","Mücevherciler Bölüm 3'te açılır, dükkân başı 10.000-25.000 $.","Büyük banka kasaları Bölüm 4 sonunda isteğe bağlı bir görevle açılır, 205.000 $'a kadar.","Üstündeki nakit ölünce ya da yakalanınca gider, BuckMe'ye yatır.","Family Savings tek yönlü: yatırdığını geri alamazsın."]],
+["İlişki",["Seviyeler: Running on Empty, Partners in Crime, Crazy in Love, Hot Together.","Görevleri ve soygunları birlikte yap, birlikte kaç.","El ele tutuş, sarıl, aynı anda uyu, mesajlara cevap ver.","İki karakterle de düzenli oyna. Uzun ayrılık ve cevapsız arama düşürür.","Bölüm 3'teki havuz sahnesinde katılmayı seçmek puan kaybettirir."]],
+["Suç profili",["Beş kademe: Professional, Hardened, Violent, Psycho, Irredeemable.","Sivil ve polis öldürmek, hayvanlara zarar vermek kötüleştirir. Görevin zorunlu tuttuğu şiddet sayılmaz.","Kola ve bacağa nişan al, gizli etkisizleştirme kullan.","Irredeemable kalıcıdır. Psycho simgesinde çizgi görürsen dur.","Psycho ve üstünde polis teslim olmana izin vermez."]],
+["Ulaşım",["Hızlı seyahat yalnızca ücretli: RydeMe çağır, 100 $ ek ödeyip yolu atla.","Karakter değiştirme Bölüm 2'deki Coffee Break sonrası açılır.","İlaçlama uçakları güneydeki ve Kelly County'deki pistlerde yeniden çıkar."]],
+["Banka soygunu",["22 banka var: 14 küçük, 8 kasa daireli.","Kasa dairesi patlatılamaz ve kırılamaz. Zırhlı aracı izle, görevli kapıyı açınca gir.","Anında dört yıldız gelir. Hızlı bir motosikletle kaç, sonra araç değiştir."]],
+["Araç çalma",["Çalmadan önce WAiNK uygulamasıyla takip cihazına bak.","Takipsiz, standart ve gelişmiş takipli araçların alıcıları farklı.","Özel araçlar Pay 'N' Spray'de ücretle tescil edilir ve senin olur."]]
+].map(([h,l])=>`<div class="box"><h2>${h}</h2><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>
+<div><h2 style="margin-bottom:10px">Kaynaklar</h2><p class="dim" style="max-width:72ch;margin-bottom:10px">Bilgiler bu rehberlerin arama özetlerinden ve açık kaynaklı bir derlemeden toplandı, oyun içinde denenmedi. Bir kod tutmazsa önce kaynağa bak.</p><ul class="src">${[["YANIS v18 topluluk haritası ve GTADB.org konum verisi, CC BY 4.0","https://map.gtadb.org"],["GamesRadar+, hileler","https://www.gamesradar.com/games/grand-theft-auto/gta-6-cheats/"],["PowerPyx, bütün sonlar","https://www.powerpyx.com/gta-6-all-endings-guide/"],["PC Gamer, sonlar","https://www.pcgamer.com/games/grand-theft-auto/gta-6-endings/"],["VGC, kasa şifreleri","https://www.videogameschronicle.com/guide/gta-6-safe-codes-every-safe-combination-location/"],["Dexerto, kasa şifreleri","https://www.dexerto.com/wikis/gta-6/safe-codes-and-locations/"],["Keen Gamer, bölümler ve görevler","https://www.keengamer.com/articles/guides/gta-6-walkthrough-all-chapters-and-story-missions-in-order/"],["PowerPyx, Flamingos kartları","https://www.powerpyx.com/gta-6-vice-city-flamingos-collectible-card-set-locations/"],["leonida-index, açık kaynak derleme","https://github.com/antonptrigger-cloud/leonida-index"]].map(([t,u])=>`<li><a href="${u}">${t}</a></li>`).join('')}</ul></div>`;
+
+// ---------- gezinme ve ortak olaylar ----------
+const NAV=[['harita','Harita'],['hikaye','Görevler'],['sonlar','Son ağacı'],['hileler','Hileler'],['sifreler','Şifreler'],['garaj','Araç ve silah'],['takip','Koleksiyon'],['ipuclari','İpuçları']],RUN={hikaye:story,sonlar:ends,hileler:cheats,sifreler:safes,garaj:gar,takip:track,harita:()=>{cats();redraw()}};
+document.querySelector('#top nav').innerHTML=NAV.map(n=>`<a href="#${n[0]}">${n[1]}</a>`).join('');let cur='';
+function route(){const h=location.hash.slice(1),p=NAV.some(n=>n[0]===h)?h:'harita';if(p===cur)return;cur=p;document.querySelectorAll('[data-p]').forEach(s=>s.hidden=s.id!==p);document.querySelector('footer').hidden=p==='harita';
+ document.querySelectorAll('#top a').forEach(a=>{if(a.hash==='#'+p){a.setAttribute('aria-current','page');const n=a.parentNode;n.scrollLeft=a.offsetLeft-n.offsetLeft-40}else a.removeAttribute('aria-current')});RUN[p]?.();scrollTo(0,0)}
+addEventListener('hashchange',route);
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.go)show(d.go);else if(d.pick){const p=byId(d.pick);if(b.closest('#res')){$('q').value='';$('res').innerHTML='';k=Math.max(k,p.ap?5:8);cx=p.X;cy=p.Y+(W<600?80/k:0)}pick(d.pick)}else if(d.yer){const m=YER[d.yer];tmp={id:'yer',c:'benim',t:m.t,sub:'Haritadaki mekân',X:m.X,Y:m.Y};$('q').value='';$('res').innerHTML='';k=Math.max(k,8);cx=m.X;cy=m.Y+(W<600?80/k:0);pick('yer')}else if('keep'in d){S.mine.push([tmp.t,tmp.X,tmp.Y]);tmp=null;if(!S.on.includes('benim'))S.on.push('benim');save();cats();pick('u'+(S.mine.length-1))}else if('x'in d)close();else if(d.copy)copy(d.copy);
+ else if(d.del){S.mine.splice(+d.del,1);save();cats();close()}
+ else if(d.ch){curCh=+d.ch;story()}else if(d.open){S.open[d.open]=1;save();story()}else if(d.chall){CH[d.chall-1].m.forEach((_,i)=>S.done[`g${d.chall}-${i}`]=1);curCh=Math.min(5,+d.chall+1);save();story();scrollTo(0,0)}});
+document.addEventListener('change',e=>{const id=e.target.dataset.done;if(!id)return;if(e.target.checked)S.done[id]=1;else delete S.done[id];save();if(cur==='harita'){cats();redraw()}else if(cur==='hikaye'){story();$('hikaye').querySelector(`[data-done="${id}"]`)?.focus({preventScroll:true})}});
+route();
+}
+</script></body></html>
