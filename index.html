@@ -114,6 +114,7 @@ footer{background:var(--deep);padding:28px max(16px,3vw);font-size:14px;color:va
 }
 @media(max-width:480px){.bars>#cq{flex-basis:100%}.bars>[data-xb]{flex:1}#top b{width:92px;font-size:17px;white-space:normal}#tool{left:8px;top:8px;gap:6px}#tool .btn{padding:0 11px}#tool svg{display:none}#zoom{right:8px;top:8px}#card{left:8px;bottom:8px;width:calc(100% - 16px);max-height:55%}.dec dl{gap:10px}}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding:10px 0;border-top:1px solid var(--line)}.stack td{border:0;padding:2px 0}.stack .lnk{padding:0}}
+.hat{margin-top:30px}.hat>h3{font-size:21px}.hat>h3 small{color:var(--dim);font-weight:500;font-size:15px}.hat>.grid{margin-top:12px}
 #pk{width:100%;max-width:360px;border-radius:14px;margin-top:12px;display:block}.sbr{display:grid;gap:6px;max-width:420px}.sbr label{font-weight:600}.kac .yl{max-height:420px;overflow:auto}.row>.btn{flex:1 0 auto;max-width:100%}#kat{display:none!important}
 #kyer details{border-top:1px solid #ffffff2e}#kyer summary{min-height:48px;padding:12px 0;cursor:pointer;font-size:18px}#kyer summary small{opacity:.75;margin-left:8px;font-size:14px}
 #kyer ul{list-style:none;margin:12px 0 20px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:18px 32px}#kyer li{display:flex;gap:12px;align-items:flex-start;min-width:0}#kyer li input{flex:none}#kyer li p{margin:2px 0}
@@ -482,25 +483,79 @@ const GUNS=[
 ["Francisco'nun LMG-6'sı","Makineli","VCIA Takedown görevi","KAÇIRILABİLİR.",-2200,-500,2,1]];
 
 // Yan görevler: [ad, bölüm, yer, açıklama, ödül, x, y, sayılır mı, yaklaşık]
+// Kayıtlı ilerleme satır numarasına bağlı: sıra değişmez, yeni satır sona eklenir. x yoksa yeri net değildir.
 const SIDE=[
-["Kirk: Skunk Ape avı","Bölüm 1","İlan Skeeter's'ta, Hamlet","İlanı oku, Kirk'ü ara. Üç görev, gece. Sonuncusu yalnız Lucia ile.","1.000 $, Mister Mangrove Laird 350, 10.000 $'a kadar",-2591,-3875,1],
-["Kyle McKittrick","Bölüm 2","İlan Starlet Motel girişinde","Pilot aranıyor ilanı. Üç görev, çiftlikte başlar.","1.400 $, kalıcı dayanıklılık, uçak",-5313,3513,1],
-["Alvan West: Kayıp kişiler","Bölüm 2","İlan Port Gellhorn'da","Kayıp ilanındaki kişileri bul.","",-6420,3450,1,1],
-["Dr. Merle: No Flushers","Bölüm 2","Umumi tuvaletteki QR ilan, Port Gellhorn","Leonida'daki işaretleri bul.","Kalıcı en yüksek dayanıklılık",-6500,3560,1,1],
-["Yago 1: Join a Street Race","Bölüm 3","Salton buluşma alanı","Yalnız Jason. Santiago'nun sokak yarışına katıl, Yago ile tanış.","",-1413,-549,0,1],
-["Papa Audacity","Bölüm 3","Ocean Beach'in güney ucundaki siyah mor çadır","Çadıra gir.","",1900,-600,1,1],
-["Pilot Pete","Bölüm 4","Sundown Private Airfield, kırmızı kapı","Yalnız Jason, Pool Day'den sonra.","",-817,4360,1],
-["Freddie","Bilinmiyor","Yeri kaynaklarda net değil, Vice City","Ödül için sayılan sekiz hattan biri.","",-700,200,1,1],
-["Kenton: Batık dalışları","Bölüm 1","Island Dreams, Key Lento","Yedi set. %100 için beşi yeterli.","Toplamda on binlerce dolar",-2006,-5710,0],
-["Billy","Bölüm 2","Thrillbilly Mud Club","Motokros ve soygun.","Kendi ödülü var",-3857,4975,0],
-["Andy ve Cellerica","Bölüm 3","Cellerica Empowerment Center, Belville","Yalnız Lucia.","Kendi ödülü var",-1274,2682,0],
-["Wyman'ın klasikleri","Bölüm 2","Starlet Motel çevresi","Hurdaları tara, klasik araba topla.","Klasik arabalar",-5250,3420,0,1],
-["Shirley'nin işleri","Bölüm 1","Key Lento","KAÇIRILABİLİR: yalnızca Bölüm 1.","",-2380,-5640,0,1],
-["Yago 2: Bumper to Bumper","Bölüm 3","El Rincón Notorio, Little Cuba","Yalnız Jason. İlk yarıştan birkaç oyun günü sonra açılır. Yago'nun arabasını geliştirmesine yardım et, sonra yarış.","500 $",-1167,17,0,1],
-["Yago 3: Race Against Yago","Bölüm 3","Salton buluşma alanı","KAÇIRILABİLİR: süreli, işaret çıkınca hemen yap. Santiago'nun seçeneklerinden Freeway Run'ı seç.","Birinciye 3.800 $",-1413,-549,0,1],
-["Yago 4: Brother to Brother","Bölüm 3","El Rincón Notorio'nun arka kapısı, Little Cuba","KARAR: sonda Yago'ya yardım et ya da git. Yalnız Jason. Race Against Yago'dan birkaç oyun günü sonra gelen mesajla açılır; bir alışverişte ona destek ol.","Yago'nun arabası, Annis Elegy",-1167,17,1]];
-// Gösterim sırası; ilerleme kaydı sıra numarasına bağlı olduğu için yeni satırlar SIDE'ın sonuna eklenir
-const SIRA=[0,1,2,3,4,13,14,15,5,6,7,8,9,10,11,12];
+["Kirk 1: Search for the Skunk Ape","Bölüm 1","İlan Skeeter's'ta, Hamlet","İlanı oku, numaradan Kirk'ü ara. Dronunu yuvaya kadar izle, izleri incele.","1.000 $",-2591,-3875,1],
+["Kyle McKittrick 1: Check Out McKittrick Farm","Bölüm 2","İlan Starlet Motel girişinde","Pilot aranıyor ilanını oku, uçakla tarlayı ilaçla.","400 $",-5313,3513,1],
+["Alvan West 1: Gellhorn's Missing Tourists","Bölüm 2","İlan Starlet Motel ofisinde","Kayıp ilanındaki üç kişiyi Port Gellhorn çevresinde bul: hurdalık, terk edilmiş karavan parkı ve bataklıkta batık araba. Sırası serbest.","",-5345,3513,1],
+["Dr. Merle: The Final Flush","Bölüm 1","Buluşma Frank's Waffles'ta, Tequesta","Umumi tuvaletlerdeki No Flushers ilanının QR kodunu WAiNK ile tara, mesaja TRUTH yaz. Gece git, Merle'ün sözlü tariflerini izle. İstenirse kod 00-00-02.","Kalıcı en yüksek dayanıklılık",-1208,-1222,1],
+["Yago 1: Join a Street Race","Bölüm 3","Salton buluşma alanı","Yalnız Jason. Santiago'nun sokak yarışına katıl, Yago ile tanış.","",-1413,-549,1,1],
+["Papa Audacity 1: The Unknown Stuntman","Bölüm 3","Ocean Beach'in güney ucundaki park","Bayside dairesinin lobisindeki ilanı oku. Rampadaki tüpü düzelt, fitili yak, bilgilerini mühendise ver.","",1900,-600,1,1],
+["Pilot Pete 1: Passing the Torch","Bölüm 4","Sundown Private Airfield, kırmızı kapı","Pool Day sahnesinden sonra Pete arar. Arka odada tüfeği al, kasayı 3718 ile aç, üç teslimat yap.","12.000 $, KZ-59 tüfek",-817,4360,1],
+["Freddie 1: Sığınağa gir","Her bölüm","Lake Leonida'nın kuzey kıyısı, One Eyed Willie's ile aynı yol","Haritada işareti yok. Doğu yandaki konteyneri yükleyiciyle çek, altındaki tünelden gir. Mayınlara dikkat et.","",-1839,5649,1,1],
+["Kenton 1: Ética Laxa","Bölüm 1","Batık, Key Lento'nun güneybatısı","5 parça.","",-3233,-7504,0],
+["Billy 5: Hometown Heroes","Bölüm 3","Thrillbilly Mud Club, Kelly County","The Impaler'dan birkaç oyun günü sonra Billy'nin mesajıyla açılır. İki karakter de gerekir.","10.000 $, The Lone Rider kupası",-3857,4975,0],
+["Cellerica 1: Climbing the Cellerichain","Bölüm 3","Belville","Andy'nin verdiği üç ayrı teslimatı yap; ilk paket görevi bitirmez.","Cellerica şapkası",-1274,2682,0,1],
+["Wyman 1: Transgressor","Bölüm 2","3 hurda, kuzey Port Gellhorn","Biri Gellhorn Avenue'daki ayçiçeği süslü mavi evin arkasındaki garajda.","Klasik araba",-6334,4558,0,1],
+["Shirley 1: Get Shirley's Rum","Bölüm 1","Peach Palm Drive, Key Lento","KAÇIRILABİLİR: Tourist Trap'ten önce bitir. Jason'ın komşusu Shirley'ye romunu getir.","Kalıcı Focus artışı",-2380,-5640,0,1],
+["Yago 2: Bumper to Bumper","Bölüm 3","El Rincón Notorio, Little Cuba","Yalnız Jason. İlk yarıştan birkaç oyun günü sonra açılır. Yago'nun arabasını geliştirmesine yardım et, sonra yarış.","500 $",-1167,17,1,1],
+["Yago 3: Race Against Yago","Bölüm 3","Salton buluşma alanı","KAÇIRILABİLİR: süreli, işaret çıkınca hemen yap. Santiago'nun seçeneklerinden Freeway Run'ı seç.","Birinciye 3.800 $",-1413,-549,1,1],
+["Yago 4: Brother to Brother","Bölüm 3","El Rincón Notorio'nun arka kapısı, Little Cuba","KARAR: sonda Yago'ya yardım et ya da git. Yalnız Jason. Race Against Yago'dan birkaç oyun günü sonra gelen mesajla açılır; bir alışverişte ona destek ol.","Yago'nun arabası, Annis Elegy",-1167,17,1],
+["Kirk 2: Search for Tree Effigies","Bölüm 1","Yeri kaynaklarda net değil","Kirk'ün mesajıyla açılır. Yaratığın ağaçlara bıraktığı yapıları bul.","",null,null,1],
+["Kirk 3: Help Kirk Find Mr. Mangrove","Bölüm 2","Cottonmouth Gölü çevresi, Mariana County","KARAR: sonda ateş et ya da etme. Kirk'ün mesajıyla açılır, gece helikopterden projektörle ara. Kaynaklara göre yalnız Lucia ile.","Laird 350 tüfeği",-3480,-4788,1,1],
+["Kyle McKittrick 2: Collect Chemicals for Kyle","Bölüm 2","McKittrick Farm, Kelly County","Yaklaşık bir gün sonra Kyle arar. Kimyasalları al, minibüsü ahıra çek.","1.000 $, kalıcı dayanıklılık",-3985,4024,1],
+["Kyle McKittrick 3: Buddy?","Bölüm 3","McKittrick Farm, Kelly County","KARAR: Kyle'ı bırak ya da ajanların yanında ol. Kyle'ın sonradan gelen mesajıyla açılır.","Ajanların yanında olursan 5.000 $",-3985,4024,1],
+["Alvan West 2: Missing Person","Bölüm 2","Port Gellhorn","İlk üç kişi bulununca açılır. Jason'la ve iki karakter birlikte gitmen önerilir.","Alvan'ın gözlüğü (Jason ile)",-6420,3450,1,1],
+["Papa Audacity 2: Trial by Tire","Bölüm 3","La Perle'de otopark","Motokros motoruyla alt kattaki parkuru bitir, sonra rampadan üst kata çık.","",-978,1373,1,1],
+["Papa Audacity 3: Quit Your Job, Sell Your House","Bölüm 3","Peacock Bay","Helikopter çal, atla, Papa'yı stadyuma kadar izle ve hastaneye yetiştir.","AudaCity Sandking",-1304,-1642,1,1],
+["Papa Audacity 4: AudaCity Stunts","Bölüm 3","Haritaya yayılmış yedi gösteri","Yedi gösteriyi tamamla.","AudaCity Sanchez",null,null,1],
+["Papa Audacity 5: Catching a Whale","Bölüm 3","Sundown Private Airfield, Waning Sands","Uçağa bin, söylenince yüksel, kontrolü Papa'ya bırak.","",-817,4360,1],
+["Papa Audacity 6: The Audacity","Bölüm 3","Lansman partisi, yeri görevde işaretlenir","Rampanın tepesinde DacityCoin'lerini sat; hattın para veren tek anı bu.","5.000 coin için yaklaşık 25.250 $",null,null,1],
+["Pilot Pete 2: Backseat Pilot","Bölüm 4","Wild Hog Airfield","Yedi teslimatı gece yarısından önce bitir. Bir kaynak başlangıcı Port Gellhorn'un güneyindeki pist olarak veriyor.","20.000 $",-7335,3252,1],
+["Pilot Pete 3: Southpoint Airfield teslimatı","Bölüm 4","Southpoint Airfield, Mariana County","Akşam 20.00'den önce bitir.","20.000 $",-2739,-4260,1],
+["Pilot Pete 4: Avery Allen & Co. teslimatı","Bölüm 4","Avery Allen & Co., Kelly County","Öğleden sonra 14.00'ten önce bitir. Southpoint'le aynı dönemde açılır.","20.000 $",-4399,5583,1],
+["Pilot Pete 5: Over and Out","Bölüm 4","Sundown Private Airfield, Waning Sands","Önceki ikisinden birkaç oyun günü sonra açılır. Yedi teslimatı sabah 08.00'den önce bitir.","20.000 $",-817,4360,1],
+["Freddie 2: Retest Freddie's Defenses","Her bölüm","Aynı sığınak","Birkaç oyun günü sonra mesaj gelir. Tünel kapanır; kuzeydoğudaki su kulesinden çatıya atla. Sonda kasırga için ayrılmayı seç.","Kasırga havası; paranın tutarında kaynaklar ayrışıyor",-1839,5649,1,1],
+["Billy 3: Mall Rats","Bölüm 3","Malibu'nun arkası, Ocean Beach","Bölüm 3'ün ortalarında Billy arar. Tek başına git, yanında biri varsa başlamaz.","12.000 $",1808,-105,0],
+["Billy 4: The Impaler","Bölüm 3","Polis otoparkı, Ambrosia","Mall Rats'tan birkaç oyun günü sonra Wyman'ın mesajına cevap ver. Arabayı parçalamadan götür.","",-2844,4271,0,1],
+["Cellerica 2: Pay the Cellerica Fee","Bölüm 3","Telefondan, her yerde","BuckMe'den 5.000 $ giriş ücretini öde.","Sonradan geri gelir",null,null,0],
+["Cellerica 3: Peach!","Bölüm 3","Cellerica yerleşkesi, Belville","Katılım töreni. Sorulara cevap ver.","",-1274,2777,0],
+["Cellerica 4: Read the Label","Bölüm 3","Kaynaklar yerde ayrışıyor, Vice City","Cecilia'nın mesajına cevap ver, Cellerica minibüsünü geri al.","1.800 $",null,null,0],
+["Cellerica 5: Puff Puff Pass","Bölüm 3","Paper Boys deposu, Belville","Depoda buluş. Bir kaynak yeri Cecilia'nın malikânesi olarak veriyor.","10.000 $, Road to Rehabilitation kupası",-1014,2946,0,1],
+["Dodos Rising 1: Sisters of the Sea","Bölümü net değil","Vice City Oceanarium önü, Catalan Key","Protestodaki Rosebud'a numaranı ver, mesajını bekle. Orkayı kurtar.","",-1,-1751,0],
+["Dodos Rising 2: Bring Out the Chimp","Bölümü net değil","Havalimanının güneyindeki protesto","Protestodaki Noah'a numaranı ver, mesajını bekle. Şempanzeyi tekneyle taşı.","",-2148,-1500,0,1],
+["Dodos Rising 3: Twin Flames","Bölümü net değil","Yeri kaynaklarda net değil","İlk iki görevden sonra açılır. Kaya gazı çalışmasını durdur.","",null,null,0],
+["Dodos Rising 4: Dodo, Rise!","Bölümü net değil","Emerald Springs girişi, Kelly County","Twin Flames'ten sonra bilinmeyen numaradan mesaj gelir. Yumurtayı çal, yavruya bak.","5.000 $, biraz gecikmeli",-3948,2357,0,1],
+["Capri Cops: By Invitation Only","Bölüm 2","Beacon Circle, Capri","1 ya da 2 yıldızla buradaki polise teslim ol. Kafesten çık, garaj kapısındaki polisi arkadan etkisizleştir, anahtarları al. Bazı kaynaklar Bölüm 3'te açıldığını söylüyor.","CPD Moreland 850 pompalı, polis arabasının bagajında",-6913,226,0],
+["Kenton 2: De la Noche","Bölüm 1","Batık, Keys'in güneyi","7 parça.","",-2629,-7157,0],
+["Kenton 3: Cinco Torres","Bölüm 1","Batık, Key Lento'nun güneydoğusu","6 parça. İlk iki seti satınca açılır.","",-2586,-6811,0],
+["Kenton 4: Lujuriosa","Bölüm 1","Batık, Key Lento'nun güneydoğusu","6 parça. İlk iki seti satınca açılır.","",-2796,-6913,0],
+["Kenton 5: Santa Sierra","Bölüm 1","Batık, Key Lento'nun doğusundaki en uzak nokta","6 parça. İlk iki seti satınca açılır.","",-1877,-7045,0],
+["Kenton 6: Maritime Dispute","Bölüm 3","Yeri kaynaklarda net değil","Kenton'ın ara görevi. İlk beş setten sonra gelir, son iki seti açar.","",null,null,0],
+["Kenton 7: Bobcat Dive Site","Bölüm 3","Bobcat Key'in batısı, Leonida Bay","6 parça. Kenton'ın mesajıyla haritanda işaretlenir.","",null,null,0],
+["Kenton 8: Belpoint Strait","Bölüm 3","Belpoint'in güney ucu açıkları","5 parça, derin dalış.","",-7691,-761,0,1],
+["Wyman 2: Riata","Bölüm 2","3 hurda, Leonida Keys","","Klasik araba",null,null,0],
+["Wyman 3: Mamba GT","Bölüm 2","4 hurda, Kelly County ve çevresi","Kaynaklar yerlerde ayrışıyor.","Klasik araba",null,null,0],
+["Wyman 4: Reynolds Kit Car","Bölüm 2","5 hurda, Vice City ve çevresi","Biri için Bölüm 3'te gelen Cut-Off Tool gerekir.","Klasik araba",null,null,0],
+["Wyman 5: Deviant \"Born Free\"","Bölüm 3","Wyman arar","Önceki dört araba bitince teklif eder, hurda aramak gerekmez.","1972 Deviant",null,null,0],
+["Shirley 2: Steal the Scooter","Bölüm 1","Peach Palm Drive, Key Lento","KAÇIRILABİLİR: Tourist Trap'ten önce bitir. Engelli scooter'ı bulup evine götür.","",-2380,-5640,0,1]];
+// Hatlar: ad, Yabancılar ödülüne sayılır mı, not, oynama sırasıyla SIDE satırları
+const HAT=[
+["Kirk, Skunk Ape avı",1,"Üç görev de gece oynanır.",[0,16,17]],
+["Kyle McKittrick",1,"",[1,18,19]],
+["Alvan West, kayıp kişiler",1,"Ödüle sayılıp sayılmadığında kaynaklar ayrışıyor.",[2,20]],
+["Dr. Merle",1,"",[3]],
+["Yago, sokak yarışları",1,"Dördü de yalnız Jason ile.",[4,13,14,15]],
+["Papa Audacity",1,"Altı görev. İki karakterle de oynanır.",[5,21,22,23,24,25]],
+["Pilot Pete",1,"Hepsi yalnız Jason ile.",[6,26,27,28,29]],
+["Freddie",1,"",[7,30]],
+["Billy",0,"İlk iki iş ana görev listesinde, Bölüm 2'de: Thrillbillies ve Twist Wrist, Smash, Grab.",[31,32,9]],
+["Andy ve Cellerica",0,"Yalnız Lucia. Mami Knows Best ve Car Service bitmeden açılmaz.",[10,33,34,35,36]],
+["Dodos Rising, hayvan hakları",0,"İlk ikisinin sırası serbest, ilk üçü para vermez. Hangi bölümde açıldığında kaynaklar ayrışıyor.",[37,38,39,40]],
+["Capri Cops",0,"",[41]],
+["Kenton, hazine dalışları",0,"Island Dreams göreviyle açılır. Yedi setten %100 için beşi yeterli; Kenton parça başına yaklaşık 200 $ verir.",[8,42,43,44,45,46,47,48]],
+["Wyman'ın klasikleri",0,"Ultimate Edition içeriği. Thrillbillies'den sonra açılır. 15 hurdayı WAiNK ile tara: tarama başına 50 $. Her arabanın yapımı 1.500 $.",[11,49,50,51,52]],
+["Shirley",0,"",[12,53]]];
 
 const GARAGES=[["Mitchell Auto Center","4.000 $",-5000,3300],["7th Avenue Garage","12.000 $",-1406,-683,1],["Vela Rota Drive","24.000-30.000 $",-6843,15,1],["Persistence Road","7.600-9.500 $",-1712,2638,1],["Wyatt Motors","21.600 $",-2693,4018,1],["Bonita Court","34.000 $",1510,2054,1],["Atlantic Court","40.000 $",1822,1021,1],["Store 'N' Bolt","16.800 $",-2900,4500]];
 const BANKS=[["Fleeca","Key Lento","5.000-20.000 $",0,-2694,-6148],["Shorefront","Watson Bay","5.000-20.000 $",0,-5058,-3281],["Gibson Brothers","Capri","10.000-30.000 $",0,-6935,281],["Lombank","Peacock Bay","5.000-20.000 $",0,-1324,-1797],["Shorefront","Downtown","5.000-15.000 $",0,-767,-238,1],["Shorefront","Rockridge","5.000-20.000 $",0,-1353,803],["Lombank","Bayside","15.000-45.000 $",0,-351,1610],["Druthers State Bank","Belville","15.000-45.000 $",0,-1393,2792],["Shorefront","Ambrosia","5.000-15.000 $",0,-2765,4379],["Fleeca kasa dairesi","Vice City Havalimanı","100.000-150.000 $",1,-2050,-650,1],["Fleeca kasa dairesi","Tequesta","65.000-110.000 $",1,-945,-1088],["Lombank kasa dairesi","Downtown","135.000-205.000 $",1,-603,-291],["Lombank kasa dairesi","Ocean Beach","135.000-205.000 $",1,1751,1309],["Fleeca kasa dairesi","Ocean Beach","75.000-135.000 $",1,1704,58],["Shorefront kasa dairesi","Ocean Beach","95.000-140.000 $",1,1800,400,1]];
@@ -525,7 +580,9 @@ const WHO={J:'Jason',L:'Lucia',JL:'Jason ve Lucia'},CONF=['Kaynaklar çelişiyor
 // ---------- iğneler ----------
 const P=[],PM=new Map(),pin=(id,c,t,sub,x,y,o={})=>{const p={id,c,t,sub,X:(x+8700)/10,Y:(9300-y)/10,...o};P.push(p);PM.set(id,p)};
 CH.forEach(c=>c.m.forEach((m,i)=>pin(`g${c.n}-${i}`,'gorev',m[0],`Bölüm ${c.n}, görev ${i+1}. ${WHO[m[1]]}`,m[2],m[3],{ch:c.n,pl:m[4],d:m[5],r:m[6],n:m[7],ms:/KAÇIR/.test(m[7])})));
-SIDE.forEach((s,i)=>pin('y'+i,'yan',s[0],s[1]+(s[7]?'. Yabancılar ödülüne sayılır':''),s[5],s[6],{pl:s[2],d:s[3],r:s[4],ap:s[8],ms:/KAÇIR|kaçırıl/.test(s[3])}));
+// Hatlar görevlere bölünmeden önce atılmış tek işaret bütün hattı kapsıyordu
+function hatTasi(){if(S.yg)return;for(const [,,,l] of HAT)if(!l.includes(4)&&l.some(i=>i<13&&S.done['y'+i]))for(const i of l)S.done['y'+i]=1;S.yg=1;save()}hatTasi();
+SIDE.forEach((s,i)=>s[5]!=null&&pin('y'+i,'yan',s[0],s[1]+(s[7]?'. Yabancılar ödülüne sayılır':''),s[5],s[6],{pl:s[2],d:s[3],r:s[4],ap:s[8],ms:/KAÇIR|kaçırıl/.test(s[3])}));
 SAFES.forEach((s,i)=>pin('k'+i,'kasa',s[0],s[3]+' şifresi, '+s[1],s[6],s[7],{code:s[2],d:s[4],r:s[5],cf:s[8],ap:s[9],ms:/Vanessa/.test(s[0])}));
 CARDS.forEach((s,i)=>pin('c'+i,'kart',s[0]+(s[2]?` (${s[2]})`:''),'Kart serisi: '+s[1],s[4],s[5],{d:s[3],se:SETS.findIndex(x=>s[1].startsWith(x[0])),ms:/Starlet/.test(s[3])}));
 // Kartlar: [id, seri no, ad, varyant, x, y, tarif]
@@ -691,7 +748,7 @@ function story(){const nx=ALLM.find(a=>!S.done[a.id]),at=S.sb?Math.min(5,S.sb):n
  ${lock?`<div class="box"><h2>Bölüm ${curCh} henüz önünde</h2><p>İçerik spoiler verir.</p><button class="btn p" data-open="${curCh}" style="margin-top:14px">Yine de göster</button></div>`:`<div class="two"><div><h2>${c.t}</h2><p class="dim" style="margin:6px 0 16px">${c.sum}</p><ul class="ms">${c.m.map((m,i)=>{const id=`g${c.n}-${i}`;return `<li class="${S.done[id]?'ok':''}">${chk(id,m[0])}<div><h3>${m[0]}</h3><p class="wh">${WHO[m[1]]}, ${m[4]}</p><p>${m[5]}</p>${m[6]?`<p class="rew">${m[6]}</p>`:''}${flag(m[7])}</div>${go(id,'Harita')}</li>`}).join('')}</ul>
  <button class="lnk" data-chall="${c.n}">Bölüm ${c.n} görevlerinin hepsini işaretle</button></div>
  <div style="display:grid;gap:14px">${kacanKutu(c.n)}<div class="box"><h2>Bölüm bitmeden yap</h2>${c.must.map((t,i)=>`<label class="chk">${chk(`h${c.n}-${i}`,t)}<span>${t}</span></label>`).join('')}</div><div class="box"><h2>Geri dönüş noktası</h2><p><b class="flag">${c.pnr}</b> başlamadan yeni bir yuvaya elle kayıt al. Görevler hikâye sırasında tekrar oynanamıyor.</p></div><div class="box"><h2>Üssün</h2><p>${c.base}</p></div></div></div>`}
- <div><h2>Yan görevler</h2><p class="dim" style="margin:6px 0 14px">Yabancılar ödülü için sekiz hat gerekiyor. Sayılanlar belirtildi.</p><div class="grid">${SIRA.map(i=>[SIDE[i],i]).map(([s,i])=>S.sb&&+/\d/.exec(s[1])?.[0]>S.sb?'':`<div class="it"><h3>${s[0]}</h3>${chk('y'+i,s[0])}<p class="wh">${s[1]}, ${s[2]}${s[7]?'. Ödüle sayılır':''}</p>${flag(s[3]).replace('class="wh"','')}${s[4]?`<p class="rew">${s[4]}</p>`:''}${go('y'+i)}</div>`).join('')}</div></div>`}
+ <div><h2>Yan görevler</h2><p class="dim" style="margin:6px 0 0;max-width:72ch">${HAT.length} hat, ${SIDE.length} görev, oynama sırasıyla. Yabancılar ödülü için sekiz hat gerekiyor; sayılanlar belirtildi. Bilgiler tek tek denenmedi.</p>${HAT.map(([ad,od,nt,l])=>{const g=l.filter(i=>!(S.sb&&+/\d/.exec(SIDE[i][1])?.[0]>S.sb));return g.length?`<section class="hat"><h3>${ad} <small>${l.filter(i=>S.done['y'+i]).length}/${l.length}${od?', ödüle sayılır':''}</small></h3>${nt?`<p class="wh">${nt}</p>`:''}<div class="grid">${g.map(i=>{const s=SIDE[i];return `<div class="it"><h3>${s[0]}</h3>${chk('y'+i,s[0])}<p class="wh">${s[1]}, ${s[2]}</p>${s[3]?flag(s[3]).replace('class="wh"',''):''}${s[4]?`<p class="rew">${s[4]}</p>`:''}${s[5]!=null?go('y'+i):''}</div>`}).join('')}</div></section>`:''}).join('')}</div>`}
 
 // ---------- sonlar ----------
 function ending(){const{rel,pro,sav,men,fin}=S.calc,t=rel>=3,bad=pro==='S'||pro==='I';
@@ -766,7 +823,7 @@ function track(){$('takip').innerHTML=`<div class="hd"><h1>Koleksiyon ve %100</h
  $('pay').onclick=paylas;$('cev').onclick=cevrim;$('kur').hidden=!kurE;$('kur').onclick=async()=>{kurE?.prompt();kurE=null;$('kur').hidden=true};
  $('exp').onclick=()=>copy(btoa(unescape(encodeURIComponent(JSON.stringify(S)))));
  $('imb').onclick=()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob($('imp').value.trim()))));if(typeof o.done!=='object'||typeof o.num!=='object'||!Array.isArray(o.mine))throw 0;
-  S.done=o.done;S.rota=null;S.num={};if(o.sb)S.sb=+o.sb||0;for(const i in o.num)S.num[i]=+o.num[i]||0;S.mine=o.mine.map(m=>[String(m[0]).slice(0,60),+m[1]||0,+m[2]||0]);save();sbYaz();rotaDug();cats();track();toast('İlerleme yüklendi')}catch{toast('Kod okunamadı, tamamını yapıştır')}}}
+  S.done=o.done;S.rota=null;S.num={};S.yg=o.yg?1:0;hatTasi();if(o.sb)S.sb=+o.sb||0;for(const i in o.num)S.num[i]=+o.num[i]||0;S.mine=o.mine.map(m=>[String(m[0]).slice(0,60),+m[1]||0,+m[2]||0]);save();sbYaz();rotaDug();cats();track();toast('İlerleme yüklendi')}catch{toast('Kod okunamadı, tamamını yapıştır')}}}
 $('takip').addEventListener('input',e=>{const d=e.target.dataset;if(!d.num)return;S.num[d.num]=Math.max(0,+e.target.value||0);save();e.target.parentNode.querySelector('i').style.width=Math.min(100,S.num[d.num]/d.max*100)+'%';sumT()});
 
 // ---------- ipuçları ----------
