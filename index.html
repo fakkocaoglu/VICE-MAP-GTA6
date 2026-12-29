@@ -201,7 +201,7 @@ const CH=[
 ["Twist Wrist, Smash, Grab","JL",-6450,3900,"Port Gellhorn","Billy'nin ekibiyle zırhlı araç soy.","Nakit pay","İsteğe bağlı sayılabilir."],
 ["Checking Out","JL",-5366,3480,"Starlet Motel","Motelden ayrıl, Vice City'ye taşın.","","GERİ DÖNÜŞ YOK: motel eşyalarını önce topla."]]},
 {n:3,t:"Vice City'ye varış",tr:"Kartel soygununa hazırlık",base:"Bayside dairesi",sum:"Dre'Quan ve Boobie Ike kapıyı açar, Raul'un ekibi büyük işi getirir: Sinfrontera National Bank. Bölüm, bu soygunun hazırlığıdır.",
- pnr:"The Cartel Heist",must:["Vanessa'nın pembe Growler'ını al: La Perle garajı, şifre 92665. Kaynaklar bölüm sonunda kaybolabileceğini söylüyor.","Bayside dairesindeki 2 dergiyi oku (biri küvetin yanında).","The Missing Link'te Monty'yi bayılttıktan sonra odaya dönüp tabancasını al.","Dubious Provenance'ın 2. ve 3. kısımları süreli, erteleme.","Yago'nun yarışlarından biri süreli."],
+ pnr:"The Cartel Heist",must:["Vanessa'nın pembe Growler'ını al: La Perle garajı, şifre 92665. Kaynaklar bölüm sonunda kaybolabileceğini söylüyor.","Bayside dairesindeki 2 dergiyi oku (biri küvetin yanında).","The Missing Link'te Monty'yi bayılttıktan sonra odaya dönüp tabancasını al.","Dubious Provenance'ın 2. ve 3. kısımları süreli, erteleme.","Yago'nun üçüncü görevi Race Against Yago süreli, işareti çıkınca yap."],
  m:[["Welcome to Vice City","JL",-684,1223,"Jack of Hearts, Crosstown","Dre'Quan ve patronu Boobie Ike ile tanış.","Bayside dairesi","Kendiliğinden başlar."],
 ["Dealer's Choice","J",-684,1223,"Jack of Hearts, Crosstown","Boobie için bir teslimat.","1.500 $'a kadar","KARAR: Cut ya da Pure. Yalnızca o görevin primini değiştirir."],
 ["Meet the Heders","JL",-321,1118,"Bayside dairesi","Yatak odasındaki kıyafetleri giy, Brian ve Lori ile çatı restoranında buluş.","Yeni kilit açma aleti",""],
@@ -273,6 +273,7 @@ const CHOICES=[
 ["Afternoon Delight","Bölüm 2","Vicki'ye yardım et","Ertesi gün BuckMe'ye 10.000 $.","Yardım etme","Ödül yok, hikâye aynı sürer."],
 ["Dealer's Choice","Bölüm 3","Pure","Görevin primi ve ödemesi değişir.","Cut","Uzun vadeli hikâye etkisi yok."],
 ["Hidden Charges","Bölüm 3","İşi ikiye böl","Hızlı biter, ilişki artar.","Tek kişiyle yap","Aynı süre ödülü, ilişki artışı yok."],
+["Brother to Brother","Bölüm 3, yan görev","Yago'yu kurtarmaya çalış","Yago yine de ölür: araba patlar.","Bırakıp git","Yago ölür. Tek kaynağa göre profiline Ruthless işareti eklenir."],
 ["VC Baby","Bölüm 5","Mattia'ya yardım et","Süreli sürüşlü tam görev.","Reddet","Görev atlanır, ödül farkı yok."],
 ["Protective Custody","Bölüm 5","Méndez'i vur","Köprü ya da kule sonları.","Yaklaşık bir dakika bekle, anlaş","Bataklık ya da kule sonları."],
 ["The End of the Road","Bölüm 5","Swim for It, ardından Exit","En iyi son dahil hayatta kalma yolları.","No Surrender","İkisi de köprüde ölür."]];
@@ -486,7 +487,7 @@ const SIDE=[
 ["Kyle McKittrick","Bölüm 2","İlan Starlet Motel girişinde","Pilot aranıyor ilanı. Üç görev, çiftlikte başlar.","1.400 $, kalıcı dayanıklılık, uçak",-5313,3513,1],
 ["Alvan West: Kayıp kişiler","Bölüm 2","İlan Port Gellhorn'da","Kayıp ilanındaki kişileri bul.","",-6420,3450,1,1],
 ["Dr. Merle: No Flushers","Bölüm 2","Umumi tuvaletteki QR ilan, Port Gellhorn","Leonida'daki işaretleri bul.","Kalıcı en yüksek dayanıklılık",-6500,3560,1,1],
-["Yago: Sokak yarışları","Bölüm 3","Salton","Çoğu yalnız Jason ile. Bir yarış süreli, kaçırılabilir.","",-1413,-549,1],
+["Yago 1: Join a Street Race","Bölüm 3","Salton buluşma alanı","Yalnız Jason. Santiago'nun sokak yarışına katıl, Yago ile tanış.","",-1413,-549,0,1],
 ["Papa Audacity","Bölüm 3","Ocean Beach'in güney ucundaki siyah mor çadır","Çadıra gir.","",1900,-600,1,1],
 ["Pilot Pete","Bölüm 4","Sundown Private Airfield, kırmızı kapı","Yalnız Jason, Pool Day'den sonra.","",-817,4360,1],
 ["Freddie","Bilinmiyor","Yeri kaynaklarda net değil, Vice City","Ödül için sayılan sekiz hattan biri.","",-700,200,1,1],
@@ -494,7 +495,12 @@ const SIDE=[
 ["Billy","Bölüm 2","Thrillbilly Mud Club","Motokros ve soygun.","Kendi ödülü var",-3857,4975,0],
 ["Andy ve Cellerica","Bölüm 3","Cellerica Empowerment Center, Belville","Yalnız Lucia.","Kendi ödülü var",-1274,2682,0],
 ["Wyman'ın klasikleri","Bölüm 2","Starlet Motel çevresi","Hurdaları tara, klasik araba topla.","Klasik arabalar",-5250,3420,0,1],
-["Shirley'nin işleri","Bölüm 1","Key Lento","KAÇIRILABİLİR: yalnızca Bölüm 1.","",-2380,-5640,0,1]];
+["Shirley'nin işleri","Bölüm 1","Key Lento","KAÇIRILABİLİR: yalnızca Bölüm 1.","",-2380,-5640,0,1],
+["Yago 2: Bumper to Bumper","Bölüm 3","El Rincón Notorio, Little Cuba","Yalnız Jason. İlk yarıştan birkaç oyun günü sonra açılır. Yago'nun arabasını geliştirmesine yardım et, sonra yarış.","500 $",-1167,17,0,1],
+["Yago 3: Race Against Yago","Bölüm 3","Salton buluşma alanı","KAÇIRILABİLİR: süreli, işaret çıkınca hemen yap. Santiago'nun seçeneklerinden Freeway Run'ı seç.","Birinciye 3.800 $",-1413,-549,0,1],
+["Yago 4: Brother to Brother","Bölüm 3","El Rincón Notorio'nun arka kapısı, Little Cuba","KARAR: sonda Yago'ya yardım et ya da git. Yalnız Jason. Race Against Yago'dan birkaç oyun günü sonra gelen mesajla açılır; bir alışverişte ona destek ol.","Yago'nun arabası, Annis Elegy",-1167,17,1]];
+// Gösterim sırası; ilerleme kaydı sıra numarasına bağlı olduğu için yeni satırlar SIDE'ın sonuna eklenir
+const SIRA=[0,1,2,3,4,13,14,15,5,6,7,8,9,10,11,12];
 
 const GARAGES=[["Mitchell Auto Center","4.000 $",-5000,3300],["7th Avenue Garage","12.000 $",-1406,-683,1],["Vela Rota Drive","24.000-30.000 $",-6843,15,1],["Persistence Road","7.600-9.500 $",-1712,2638,1],["Wyatt Motors","21.600 $",-2693,4018,1],["Bonita Court","34.000 $",1510,2054,1],["Atlantic Court","40.000 $",1822,1021,1],["Store 'N' Bolt","16.800 $",-2900,4500]];
 const BANKS=[["Fleeca","Key Lento","5.000-20.000 $",0,-2694,-6148],["Shorefront","Watson Bay","5.000-20.000 $",0,-5058,-3281],["Gibson Brothers","Capri","10.000-30.000 $",0,-6935,281],["Lombank","Peacock Bay","5.000-20.000 $",0,-1324,-1797],["Shorefront","Downtown","5.000-15.000 $",0,-767,-238,1],["Shorefront","Rockridge","5.000-20.000 $",0,-1353,803],["Lombank","Bayside","15.000-45.000 $",0,-351,1610],["Druthers State Bank","Belville","15.000-45.000 $",0,-1393,2792],["Shorefront","Ambrosia","5.000-15.000 $",0,-2765,4379],["Fleeca kasa dairesi","Vice City Havalimanı","100.000-150.000 $",1,-2050,-650,1],["Fleeca kasa dairesi","Tequesta","65.000-110.000 $",1,-945,-1088],["Lombank kasa dairesi","Downtown","135.000-205.000 $",1,-603,-291],["Lombank kasa dairesi","Ocean Beach","135.000-205.000 $",1,1751,1309],["Fleeca kasa dairesi","Ocean Beach","75.000-135.000 $",1,1704,58],["Shorefront kasa dairesi","Ocean Beach","95.000-140.000 $",1,1800,400,1]];
@@ -685,7 +691,7 @@ function story(){const nx=ALLM.find(a=>!S.done[a.id]),at=S.sb?Math.min(5,S.sb):n
  ${lock?`<div class="box"><h2>Bölüm ${curCh} henüz önünde</h2><p>İçerik spoiler verir.</p><button class="btn p" data-open="${curCh}" style="margin-top:14px">Yine de göster</button></div>`:`<div class="two"><div><h2>${c.t}</h2><p class="dim" style="margin:6px 0 16px">${c.sum}</p><ul class="ms">${c.m.map((m,i)=>{const id=`g${c.n}-${i}`;return `<li class="${S.done[id]?'ok':''}">${chk(id,m[0])}<div><h3>${m[0]}</h3><p class="wh">${WHO[m[1]]}, ${m[4]}</p><p>${m[5]}</p>${m[6]?`<p class="rew">${m[6]}</p>`:''}${flag(m[7])}</div>${go(id,'Harita')}</li>`}).join('')}</ul>
  <button class="lnk" data-chall="${c.n}">Bölüm ${c.n} görevlerinin hepsini işaretle</button></div>
  <div style="display:grid;gap:14px">${kacanKutu(c.n)}<div class="box"><h2>Bölüm bitmeden yap</h2>${c.must.map((t,i)=>`<label class="chk">${chk(`h${c.n}-${i}`,t)}<span>${t}</span></label>`).join('')}</div><div class="box"><h2>Geri dönüş noktası</h2><p><b class="flag">${c.pnr}</b> başlamadan yeni bir yuvaya elle kayıt al. Görevler hikâye sırasında tekrar oynanamıyor.</p></div><div class="box"><h2>Üssün</h2><p>${c.base}</p></div></div></div>`}
- <div><h2>Yan görevler</h2><p class="dim" style="margin:6px 0 14px">Yabancılar ödülü için sekiz hat gerekiyor. Sayılanlar belirtildi.</p><div class="grid">${SIDE.map((s,i)=>S.sb&&+/\d/.exec(s[1])?.[0]>S.sb?'':`<div class="it"><h3>${s[0]}</h3>${chk('y'+i,s[0])}<p class="wh">${s[1]}, ${s[2]}${s[7]?'. Ödüle sayılır':''}</p>${flag(s[3]).replace('class="wh"','')}${s[4]?`<p class="rew">${s[4]}</p>`:''}${go('y'+i)}</div>`).join('')}</div></div>`}
+ <div><h2>Yan görevler</h2><p class="dim" style="margin:6px 0 14px">Yabancılar ödülü için sekiz hat gerekiyor. Sayılanlar belirtildi.</p><div class="grid">${SIRA.map(i=>[SIDE[i],i]).map(([s,i])=>S.sb&&+/\d/.exec(s[1])?.[0]>S.sb?'':`<div class="it"><h3>${s[0]}</h3>${chk('y'+i,s[0])}<p class="wh">${s[1]}, ${s[2]}${s[7]?'. Ödüle sayılır':''}</p>${flag(s[3]).replace('class="wh"','')}${s[4]?`<p class="rew">${s[4]}</p>`:''}${go('y'+i)}</div>`).join('')}</div></div>`}
 
 // ---------- sonlar ----------
 function ending(){const{rel,pro,sav,men,fin}=S.calc,t=rel>=3,bad=pro==='S'||pro==='I';
